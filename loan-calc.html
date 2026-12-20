@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>대출 이자·월 상환액 계산기 (원리금균등·원금균등·만기일시) | 스튜디오노운</title>
+<meta name="description" content="대출 원금과 연이자율, 기간을 넣으면 원리금균등·원금균등·만기일시 방식별 월 상환액과 총이자, 월별 상환표를 바로 계산하는 무료 대출 이자 계산기.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dkfqleldh4-prog.github.io/living-tools/loan-calc.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="대출 이자·월 상환액 계산기">
+<meta property="og:description" content="세 가지 상환 방식을 비교하고 총이자와 월별 상환표를 확인하세요.">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "대출 이자·월 상환액 계산기",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "url": "https://dkfqleldh4-prog.github.io/living-tools/loan-calc.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="notice-top" role="note">이 포스팅은 마케팅이즈 이벤트 참여를 위해 작성되었습니다.</div>
+
+<header class="site-head">
+  <div class="wrap site-head-inner">
+    <a class="brand" href="index.html" aria-label="스튜디오노운 생활 계산기 홈">
+      <span class="brand-mark">STUDIONOUN</span>
+      <span class="brand-sub">생활 계산기</span>
+    </a>
+    <nav class="nav" aria-label="계산기 목록">
+      <a href="index.html">홈</a>
+      <a href="moving-size.html">이사 짐량</a>
+      <a href="curtain-calc.html">커튼·블라인드</a>
+      <a href="loan-calc.html" aria-current="page">대출 이자</a>
+      <a href="salary-calc.html">실수령액</a>
+      <a href="area-convert.html">평↔㎡</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="index.html">홈</a> / 대출 이자 계산기</nav>
+    <div class="page-head">
+      <h1>대출 이자·월 상환액 계산기</h1>
+      <p class="lead">대출 원금과 연이자율, 상환 기간을 입력하고 상환 방식을 골라 보세요. 매달 내는 돈과 총이자, 원금이 줄어드는 과정을 월별 상환표로 한눈에 보여 드립니다.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tool">
+      <section class="panel" aria-labelledby="ln-form-title">
+        <p class="panel-title" id="ln-form-title">대출 조건 입력</p>
+
+        <div class="field" id="ln-field-principal">
+          <label for="ln-principal">대출 원금</label>
+          <div class="input-wrap">
+            <input id="ln-principal" type="number" inputmode="numeric" min="1" max="10000000000000" step="100000" value="30000000" class="has-unit" aria-describedby="ln-error">
+            <span class="unit">원</span>
+          </div>
+          <p class="input-error" id="ln-error" role="alert"></p>
+        </div>
+
+        <div class="field-row" style="margin-bottom:18px">
+          <div class="field">
+            <label for="ln-rate">연이자율</label>
+            <div class="input-wrap">
+              <input id="ln-rate" type="number" inputmode="decimal" min="0" max="100" step="0.01" value="4.5" class="has-unit">
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="ln-term">상환 기간</label>
+            <div class="input-wrap">
+              <input id="ln-term" type="number" inputmode="numeric" min="1" max="600" step="1" value="5" class="has-unit">
+              <span class="unit" id="ln-term-unit">년</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">기간 단위</span>
+          <div class="segmented" role="radiogroup" aria-label="기간 단위">
+            <label><input type="radio" name="ln-unit" value="year" checked><span>년</span></label>
+            <label><input type="radio" name="ln-unit" value="month"><span>개월</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">상환 방식</span>
+          <div class="segmented" role="radiogroup" aria-label="상환 방식">
+            <label><input type="radio" name="ln-method" value="equal" checked><span>원리금균등</span></label>
+            <label><input type="radio" name="ln-method" value="principal"><span>원금균등</span></label>
+            <label><input type="radio" name="ln-method" value="bullet"><span>만기일시</span></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel result-panel is-sticky" aria-label="계산 결과">
+        <p class="panel-title">예상 결과</p>
+        <div class="result-main" id="ln-result-main">
+          <p class="label" id="ln-main-label">월 상환액</p>
+          <p class="value" id="ln-main-value">-</p>
+          <p class="sub" id="ln-main-sub">원금·금리·기간을 입력하면 월 상환액을 계산합니다.</p>
+        </div>
+        <div class="result-grid">
+          <div class="stat"><p class="label">첫 달 상환액</p><p class="value" id="ln-first" style="font-size:18px">-</p></div>
+          <div class="stat"><p class="label">마지막 달 상환액</p><p class="value" id="ln-last" style="font-size:18px">-</p></div>
+          <div class="stat"><p class="label">총 이자</p><p class="value" id="ln-interest" style="font-size:18px">-</p></div>
+          <div class="stat"><p class="label">월 평균 상환액</p><p class="value" id="ln-avg" style="font-size:18px">-</p></div>
+          <div class="stat is-wide"><p class="label">총 상환액 (원금 + 이자)</p><p class="value" id="ln-total">-</p></div>
+        </div>
+        <ul class="breakdown" id="ln-breakdown"></ul>
+        <div class="note-box">
+          <strong>참고</strong> 금액은 원 단위로 반올림해 계산했습니다. 실제 금융기관은 절사·반올림 방식이 달라 수 원~수십 원 차이가 날 수 있고, 변동금리·거치기간·중도상환수수료·인지세 등은 반영하지 않았습니다.
+        </div>
+
+        <details class="more">
+          <summary id="ln-schedule-count">월별 상환표</summary>
+          <div class="more-body" style="padding-left:0;padding-right:0">
+            <div class="table-scroll" style="margin-top:0">
+              <table class="data">
+                <thead>
+                  <tr><th>회차</th><th>상환액</th><th>원금</th><th>이자</th><th>잔액</th></tr>
+                </thead>
+                <tbody id="ln-schedule-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+
+    <!-- AdSense slot: approved code here -->
+
+    <section class="promo" id="promo-loan" aria-labelledby="promo-loan-title" style="background:linear-gradient(180deg,#fbf7ef 0%,#f3ead9 100%);border-color:var(--line)">
+      <p class="promo-kicker" style="color:var(--accent)">함께 쓰면 좋은 계산기</p>
+      <h2 id="promo-loan-title">월 상환액이 부담된다면, 실수령액과 함께 보세요</h2>
+      <p>대출을 갚고 남는 돈은 세후 월급에서 나옵니다. 월급 실수령액을 먼저 확인하고, 상환액이 소득의 몇 %인지 가늠해 보면 계획을 세우기 쉽습니다.</p>
+      <div class="promo-actions">
+        <a class="btn" href="salary-calc.html">월급 실수령액 계산해 보기 →</a>
+        <a class="btn btn-ghost" href="area-convert.html">평 ↔ ㎡ 변환기</a>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap wrap-narrow">
+    <article class="prose">
+      <h2>세 가지 상환 방식, 무엇이 다를까요</h2>
+      <p>대출은 같은 원금·금리·기간이라도 <strong>어떤 방식으로 갚느냐</strong>에 따라 매달 나가는 돈과 총이자가 달라집니다. 이 계산기는 국내 대출에서 가장 많이 쓰는 세 가지 방식을 지원합니다.</p>
+      <h3>1. 원리금균등 (가장 흔한 방식)</h3>
+      <p>매달 내는 금액이 처음부터 끝까지 같습니다. 상환액 안에서 이자가 먼저 빠지고 나머지로 원금을 갚기 때문에, 초기에 갚는 원금은 적고 후반으로 갈수록 원금 비중이 커집니다. 월 상환액은 <strong>원금 × 월금리 × (1 + 월금리)<sup>기간</sup> ÷ ((1 + 월금리)<sup>기간</sup> − 1)</strong>로 계산합니다. 월금리는 연이자율을 12로 나눈 값입니다. 매달 같은 금액을 내기 때문에 가계 예산을 잡기 가장 쉽습니다.</p>
+      <h3>2. 원금균등</h3>
+      <p>원금을 기간으로 똑같이 나눠 매달 같은 원금을 갚고, 이자는 남은 원금에만 붙습니다. 그래서 첫 달 상환액이 가장 많고 매달 조금씩 줄어듭니다. 원금이 빨리 줄어드는 만큼 총이자는 원리금균등보다 적습니다.</p>
+      <h3>3. 만기일시</h3>
+      <p>기간 동안 이자만 내다가 마지막에 원금 전액을 갚는 방식입니다. 매달 나가는 돈은 가장 적지만 마지막 달에 목돈이 필요하고, 총이자는 세 방식 중 가장 많습니다. 보통 단기 신용대출이나 전세자금대출 일부에서 쓰입니다.</p>
+
+      <h2>예시로 비교해 보기</h2>
+      <p>대출 원금 3,000만 원, 연이자율 4.5%, 기간 5년(60개월)을 이 계산기에 넣으면 다음과 같은 결과가 나옵니다.</p>
+      <div class="table-scroll">
+        <table class="data">
+          <thead>
+            <tr><th>상환 방식</th><th>월 상환액 (첫 달)</th><th>총 이자</th><th>총 상환액</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>원리금균등</td><td class="num">559,291원 (매달 동일)</td><td class="num">3,557,430원</td><td class="num">33,557,430원</td></tr>
+            <tr><td>원금균등</td><td class="num">612,500원 → 501,875원</td><td class="num">3,431,250원</td><td class="num">33,431,250원</td></tr>
+            <tr><td>만기일시</td><td class="num">112,500원 (마지막 달 30,112,500원)</td><td class="num">6,750,000원</td><td class="num">36,750,000원</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>같은 조건에서 원금균등의 총이자가 원리금균등보다 약 12만 6천 원 적지만, 첫 달 상환액은 약 5만 3천 원 더 많습니다. 만기일시는 매달 부담이 가장 가볍지만 총이자가 원리금균등의 약 두 배에 가깝습니다. 금리가 높거나 기간이 길수록 이 차이는 더 벌어집니다.</p>
+
+      <h2>계산할 때 꼭 확인할 것</h2>
+      <ul>
+        <li><strong>변동금리</strong>: 이 계산기는 입력한 금리가 만기까지 그대로 유지된다고 가정합니다. 실제 변동금리 대출은 기준금리가 바뀌면 월 상환액도 달라집니다.</li>
+        <li><strong>거치기간</strong>: 원금 상환을 미루고 이자만 내는 거치기간은 이 계산기에 반영되지 않았습니다. 거치기간이 있으면 총이자가 늘어납니다.</li>
+        <li><strong>중도상환수수료</strong>: 만기 전에 갚을 때 드는 수수료는 결과에 포함되지 않았습니다.</li>
+        <li><strong>실제 약정 우선</strong>: 은행 앱이나 약정서의 상환 스케줄이 이 계산기보다 정확합니다. 대출 실행 전에는 금융기관의 공식 계산 결과와 함께 비교해 보세요.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>알아 두세요.</strong> 이 페이지의 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 특정 금융상품을 권유하거나 재무 자문을 제공하는 것이 아닙니다. 금리는 신용점수·담보·우대조건에 따라 달라지므로 실제 조건은 금융기관에서 확인하세요.
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <span class="foot-brand">STUDIONOUN · 생활 계산기</span>
+      <ul class="foot-links">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="about.html">소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="contact.html">문의</a></li>
+      </ul>
+    </div>
+    <p class="disclosure" id="disclosure">제휴·광고 고지: 본 사이트 일부 페이지에는 제휴 마케팅 링크가 포함되어 있으며, 운영자는 제휴사로부터 경제적 대가(수수료)를 받을 수 있습니다. 이용자에게 추가 비용은 없습니다. 모든 계산 결과는 참고용 추정치이며 법률·재무·의료 자문이 아닙니다.</p>
+    <p class="copyright">© 2026 StudioNoun. 문의: dkfqleldh4@gmail.com</p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+<script src="assets/calc/loan.js"></script>
+<script src="assets/pages/loan.js"></script>
+</body>
+</html>

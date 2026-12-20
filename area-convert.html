@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>평 ↔ ㎡ 변환기 &amp; 가전 설치 공간 체크 | 스튜디오노운</title>
+<meta name="description" content="평과 제곱미터(㎡)를 입력하는 즉시 양방향으로 변환하는 무료 계산기. 1평=3.3058㎡ 기준 대표 평형표와 냉장고·세탁기 등 가전 설치 공간 여유 체크 기능을 함께 제공합니다.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dkfqleldh4-prog.github.io/living-tools/area-convert.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="평 ↔ ㎡ 변환기 &amp; 가전 설치 공간 체크">
+<meta property="og:description" content="평과 ㎡를 즉시 변환하고 가전 설치 공간 여유를 계산해 보세요.">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "평 ↔ ㎡ 변환기 & 가전 설치 공간 체크",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "url": "https://dkfqleldh4-prog.github.io/living-tools/area-convert.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="notice-top" role="note">이 포스팅은 마케팅이즈 이벤트 참여를 위해 작성되었습니다.</div>
+
+<header class="site-head">
+  <div class="wrap site-head-inner">
+    <a class="brand" href="index.html" aria-label="스튜디오노운 생활 계산기 홈">
+      <span class="brand-mark">STUDIONOUN</span>
+      <span class="brand-sub">생활 계산기</span>
+    </a>
+    <nav class="nav" aria-label="계산기 목록">
+      <a href="index.html">홈</a>
+      <a href="moving-size.html">이사 짐량</a>
+      <a href="curtain-calc.html">커튼·블라인드</a>
+      <a href="loan-calc.html">대출 이자</a>
+      <a href="salary-calc.html">실수령액</a>
+      <a href="area-convert.html" aria-current="page">평↔㎡</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="index.html">홈</a> / 평 ↔ ㎡ 변환기</nav>
+    <div class="page-head">
+      <h1>평 ↔ ㎡ 변환기 &amp; 가전 설치 공간 체크</h1>
+      <p class="lead">부동산 공고의 ㎡를 평으로, 또는 평을 ㎡로 바로 바꿔 보세요. 아래쪽에서는 냉장고·세탁기 같은 가전이 설치 공간에 여유 있게 들어가는지도 확인할 수 있습니다.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tool">
+      <section class="panel" aria-labelledby="ar-form-title">
+        <p class="panel-title" id="ar-form-title">평 ↔ ㎡ 즉시 변환</p>
+        <div class="field">
+          <label for="ar-pyeong">평 <span class="hint">입력하면 ㎡로 변환</span></label>
+          <div class="input-wrap">
+            <input id="ar-pyeong" type="number" inputmode="decimal" min="0" step="0.01" value="24" class="has-unit">
+            <span class="unit">평</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="ar-sqm">제곱미터 <span class="hint">입력하면 평으로 변환</span></label>
+          <div class="input-wrap">
+            <input id="ar-sqm" type="number" inputmode="decimal" min="0" step="0.01" class="has-unit">
+            <span class="unit">㎡</span>
+          </div>
+        </div>
+        <p class="note-box" id="ar-note" role="status" style="margin-top:4px">값을 입력하면 반대쪽 단위로 바로 바뀝니다.</p>
+        <div class="note-box" style="margin-top:10px">
+          <strong>정확한 기준</strong> 1평 = 400/121㎡ = 약 3.305785㎡, 1㎡ = 약 0.3025평입니다. 아파트 공고의 ㎡는 보통 공급면적 또는 전용면적이라 어느 쪽인지 표시를 확인해야 합니다.
+        </div>
+      </section>
+
+      <section class="panel result-panel" aria-labelledby="ar-table-title">
+        <p class="panel-title" id="ar-table-title">대표 평형 변환표</p>
+        <div class="table-scroll" style="margin-top:0">
+          <table class="data">
+            <thead>
+              <tr><th>평</th><th>㎡ (정확값)</th><th>전용면적 참고 (전용률 70% 가정)</th></tr>
+            </thead>
+            <tbody id="ar-table-body"></tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>참고</strong> 전용면적 칸은 공급면적의 70%를 전용면적으로 봤을 때의 값입니다. 실제 전용률은 단지와 평형마다 달라(보통 70~80%) 계약서·관리사무소에 적힌 면적을 기준으로 삼아야 합니다.
+        </div>
+      </section>
+    </div>
+
+    <!-- AdSense slot: approved code here -->
+
+    <section class="section" id="space-check" aria-labelledby="sp-title" style="padding-top:38px">
+      <h2 class="section-title" id="sp-title">가전 설치 공간 체크</h2>
+      <p class="section-lead">설치할 자리의 가로·깊이·높이와 가전의 크기를 cm로 넣어 보세요. 좌우·뒤·위 여유가 관례적 최소 기준(좌우 각 5cm, 뒤 5cm, 위 10cm)을 넘는지 판정해 드립니다.</p>
+
+      <div class="tool" style="margin-top:18px">
+        <section class="panel" aria-labelledby="sp-form-title">
+          <p class="panel-title" id="sp-form-title">치수 입력 (cm)</p>
+          <div class="field">
+            <span class="label">설치할 공간</span>
+            <div class="field-row">
+              <div class="field">
+                <label for="sp-w">가로 <span class="hint">폭</span></label>
+                <div class="input-wrap"><input id="sp-w" type="number" inputmode="decimal" min="1" max="2000" step="0.1" value="70" class="has-unit"><span class="unit">cm</span></div>
+              </div>
+              <div class="field">
+                <label for="sp-d">깊이 <span class="hint">앞뒤</span></label>
+                <div class="input-wrap"><input id="sp-d" type="number" inputmode="decimal" min="1" max="2000" step="0.1" value="75" class="has-unit"><span class="unit">cm</span></div>
+              </div>
+            </div>
+            <div class="field" style="margin-top:12px">
+              <label for="sp-h">높이</label>
+              <div class="input-wrap"><input id="sp-h" type="number" inputmode="decimal" min="1" max="2000" step="0.1" value="190" class="has-unit"><span class="unit">cm</span></div>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:18px">
+            <span class="label">가전 치수</span>
+            <div class="field-row">
+              <div class="field">
+                <label for="it-w">가로 <span class="hint">폭</span></label>
+                <div class="input-wrap"><input id="it-w" type="number" inputmode="decimal" min="1" max="2000" step="0.1" value="60" class="has-unit"><span class="unit">cm</span></div>
+              </div>
+              <div class="field">
+                <label for="it-d">깊이</label>
+                <div class="input-wrap"><input id="it-d" type="number" inputmode="decimal" min="1" max="2000" step="0.1" value="65" class="has-unit"><span class="unit">cm</span></div>
+              </div>
+            </div>
+            <div class="field" style="margin-top:12px">
+              <label for="it-h">높이</label>
+              <div class="input-wrap"><input id="it-h" type="number" inputmode="decimal" min="1" max="2000" step="0.1" value="180" class="has-unit"><span class="unit">cm</span></div>
+            </div>
+          </div>
+          <p class="input-error" id="sp-error" role="alert"></p>
+        </section>
+
+        <section class="panel result-panel is-sticky" aria-label="공간 체크 결과">
+          <p class="panel-title">공간 체크 결과</p>
+          <div class="result-main" id="sp-result-main">
+            <p class="label">판정</p>
+            <p class="value" id="sp-verdict" style="font-size:24px">-</p>
+            <p class="sub" id="sp-verdict-sub">공간과 가전 치수를 cm로 입력하면 여유를 계산합니다.</p>
+          </div>
+          <div class="result-grid">
+            <div class="stat">
+              <p class="label">좌우 여유 (한쪽)</p>
+              <p class="value" id="sp-side" style="font-size:18px">-</p>
+              <p style="margin-top:6px" id="sp-side-badge"></p>
+            </div>
+            <div class="stat">
+              <p class="label">뒤쪽 여유</p>
+              <p class="value" id="sp-back" style="font-size:18px">-</p>
+              <p style="margin-top:6px" id="sp-back-badge"></p>
+            </div>
+            <div class="stat">
+              <p class="label">위쪽 여유</p>
+              <p class="value" id="sp-top" style="font-size:18px">-</p>
+              <p style="margin-top:6px" id="sp-top-badge"></p>
+            </div>
+            <div class="stat">
+              <p class="label">최소 기준</p>
+              <p class="value" style="font-size:15px">좌우 각 5 · 뒤 5 · 위 10<small>cm</small></p>
+            </div>
+          </div>
+          <div class="note-box">
+            <strong>참고</strong> 여유 기준(좌우 각 5cm, 뒤 5cm, 위 10cm)은 통풍과 제품 성능을 위해 흔히 권장되는 관례값입니다. 냉장고 문 열림, 세탁기 호스, 건조기 배기 등은 별도 공간이 필요하므로 <strong>모델별 설치 설명서와 판매처 안내가 항상 우선</strong>합니다.
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap wrap-narrow">
+    <article class="prose">
+      <h2>평과 ㎡, 정확히 어떤 값일까요</h2>
+      <p>평은 우리나라에서 오랫동안 써 온 면적 단위로, 한 변이 약 1.818m인 정사각형(6자 × 6자)의 넓이입니다. 2007년 계량에 관한 법률 개정으로 공식 문서에서는 제곱미터(㎡)를 쓰게 되었지만, 부동산 시장에서는 여전히 “24평형”, “34평 아파트”처럼 평 단위가 자주 쓰입니다. 정확한 환산값은 <strong>1평 = 400/121㎡ ≒ 3.305785㎡</strong>, 반대로 <strong>1㎡ = 0.3025평</strong>입니다. 흔히 “1평은 3.3㎡”라고 줄여 말하지만, 큰 면적에서는 이 차이가 몇 ㎡씩 벌어지므로 이 계산기는 정확한 분수 값을 사용합니다.</p>
+      <p>부동산 공고를 볼 때는 숫자 앞의 단위만큼이나 <strong>어떤 면적인지</strong>가 중요합니다. 공급면적은 세대 안팎의 공용 면적을 포함한 면적이고, 전용면적은 현관문 안쪽처럼 실제로 우리 집만 쓰는 면적입니다. 같은 “24평형”이라도 전용면적은 50~60㎡ 남짓인 경우가 많아, 이 계산기의 대표 평형표에 전용률 70% 가정값을 함께 적어 두었습니다. 계약 전에는 반드시 계약서나 관리사무소에서 공급면적과 전용면적을 각각 확인하세요.</p>
+
+      <h2>가전 설치 공간은 ‘여유’까지 재야 합니다</h2>
+      <p>가전을 살 때 제품의 가로·깊이·높이만 확인하고 설치할 자리를 대충 재면, 막상 배송 후에 문이 열리지 않거나 통풍이 막혀 문제가 생기기 쉽습니다. 특히 냉장고·세탁기·건조기처럼 열을 내거나 물을 쓰는 제품은 좌우와 뒤, 위쪽에 공기 순환 공간이 필요합니다. 이 계산기는 공간 치수에서 가전 치수를 뺀 <strong>실제 여유</strong>를 계산해, 좌우 각 5cm·뒤 5cm·위 10cm라는 관례적 최소 기준과 비교해 “여유 충분 / 여유 부족 / 공간 부족” 세 단계로 판정합니다.</p>
+      <ul>
+        <li><strong>좌우 여유</strong> = (공간 가로 − 가전 가로) ÷ 2. 문을 열거나 호스를 연결할 공간도 이 안에 포함해 생각합니다.</li>
+        <li><strong>뒤쪽 여유</strong> = 공간 깊이 − 가전 깊이. 전원 플러그와 배수 호스가 들어갈 공간을 따로 남겨 두세요.</li>
+        <li><strong>위쪽 여유</strong> = 공간 높이 − 가전 높이. 상부장이 있다면 문이 완전히 열리는지도 확인해야 합니다.</li>
+      </ul>
+
+      <h2>자주 하는 실수</h2>
+      <ul>
+        <li>“3.3 곱하기” 어림값으로 계약서를 검토해 몇 ㎡ 차이를 놓치는 경우.</li>
+        <li>공급면적을 전용면적으로 착각해 가구·가전 배치를 계획하는 경우.</li>
+        <li>냉장고 문을 열 공간(도어 스윙)이나 세탁기 문, 배수·급수 위치를 빼먹는 경우.</li>
+        <li>제품 박스 크기와 본체 크기를 헷갈리는 경우. 계산에는 본체 치수를 넣어야 합니다.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>알아 두세요.</strong> 이 페이지의 전용면적 참고값은 전용률 70%를 가정한 예시이고, 가전 공간 판정은 관례적 최소 여유를 적용한 참고치입니다. 실제 면적과 설치 조건은 계약서, 관리사무소, 제품 설치 설명서를 기준으로 확인하세요.
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <span class="foot-brand">STUDIONOUN · 생활 계산기</span>
+      <ul class="foot-links">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="about.html">소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="contact.html">문의</a></li>
+      </ul>
+    </div>
+    <p class="disclosure" id="disclosure">제휴·광고 고지: 본 사이트 일부 페이지에는 제휴 마케팅 링크가 포함되어 있으며, 운영자는 제휴사로부터 경제적 대가(수수료)를 받을 수 있습니다. 이용자에게 추가 비용은 없습니다. 모든 계산 결과는 참고용 추정치이며 법률·재무·의료 자문이 아닙니다.</p>
+    <p class="copyright">© 2026 StudioNoun. 문의: dkfqleldh4@gmail.com</p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+<script src="assets/calc/area.js"></script>
+<script src="assets/pages/area.js"></script>
+</body>
+</html>

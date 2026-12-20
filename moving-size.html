@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>이사 평수·짐량·예상 톤수 계산기 (박스 수·권장 트럭) | 스튜디오노운</title>
+<meta name="description" content="이사 평수와 방 수, 큰 가전·가구를 체크하면 5호 박스 개수와 적재 부피, 권장 트럭 톤수를 계산해 주는 무료 이사 짐량 계산기. 평수별 참고표와 이사 견적 전 체크리스트를 함께 확인하세요.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dkfqleldh4-prog.github.io/living-tools/moving-size.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="이사 평수·짐량·예상 톤수 계산기">
+<meta property="og:description" content="평수·방 수·큰 가전 체크로 박스 수와 권장 트럭 톤수를 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "이사 평수·짐량·예상 톤수 계산기",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "url": "https://dkfqleldh4-prog.github.io/living-tools/moving-size.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="notice-top" role="note">이 포스팅은 마케팅이즈 이벤트 참여를 위해 작성되었습니다.</div>
+
+<header class="site-head">
+  <div class="wrap site-head-inner">
+    <a class="brand" href="index.html" aria-label="스튜디오노운 생활 계산기 홈">
+      <span class="brand-mark">STUDIONOUN</span>
+      <span class="brand-sub">생활 계산기</span>
+    </a>
+    <nav class="nav" aria-label="계산기 목록">
+      <a href="index.html">홈</a>
+      <a href="moving-size.html" aria-current="page">이사 짐량</a>
+      <a href="curtain-calc.html">커튼·블라인드</a>
+      <a href="loan-calc.html">대출 이자</a>
+      <a href="salary-calc.html">실수령액</a>
+      <a href="area-convert.html">평↔㎡</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="index.html">홈</a> / 이사 평수·짐량 계산기</nav>
+    <div class="page-head">
+      <h1>이사 평수·짐량·예상 톤수 계산기</h1>
+      <p class="lead">집 평수와 방 수를 넣고, 큰 가전·가구를 체크해 보세요. 5호 이사 박스가 몇 개나 필요한지, 짐 전체 부피가 몇 ㎥인지, 어떤 트럭 톤수가 맞는지 바로 계산해 드립니다.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tool">
+      <!-- 입력 -->
+      <section class="panel" aria-labelledby="mv-form-title">
+        <p class="panel-title" id="mv-form-title">짐 정보 입력</p>
+
+        <div class="field" id="mv-pyeong-field">
+          <label for="mv-pyeong">집 평수 <span class="hint">분양·공급면적 기준</span></label>
+          <div class="input-wrap">
+            <input id="mv-pyeong" type="number" inputmode="decimal" min="1" max="300" step="0.5" value="24" class="has-unit" aria-describedby="mv-error">
+            <span class="unit">평</span>
+          </div>
+          <div class="range-row">
+            <input id="mv-pyeong-range" type="range" min="1" max="80" step="1" value="24" aria-label="평수 슬라이더">
+          </div>
+          <p class="input-error" id="mv-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <label for="mv-rooms">방 수</label>
+          <div class="input-wrap">
+            <select id="mv-rooms">
+              <option value="1">1개 (원룸·1.5룸)</option>
+              <option value="2">2개 (투룸)</option>
+              <option value="3" selected>3개 (쓰리룸)</option>
+              <option value="4">4개 (포룸)</option>
+              <option value="5">5개 이상</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">큰 가전·가구 체크 <span class="hint">부피 ㎥ 자동 합산</span></span>
+          <ul class="checks" id="mv-items">
+            <li><label class="check-item"><input type="checkbox" name="mv-item" value="fridge" checked> 냉장고 (양문) <span class="check-meta">1.1㎥</span></label></li>
+            <li><label class="check-item"><input type="checkbox" name="mv-item" value="kimchi" checked> 김치냉장고 <span class="check-meta">0.45㎥</span></label></li>
+            <li><label class="check-item"><input type="checkbox" name="mv-item" value="washer" checked> 세탁기 <span class="check-meta">0.5㎥</span></label></li>
+            <li><label class="check-item"><input type="checkbox" name="mv-item" value="dryer"> 건조기 <span class="check-meta">0.4㎥</span></label></li>
+            <li><label class="check-item"><input type="checkbox" name="mv-item" value="tv" checked> TV (55인치+) <span class="check-meta">0.25㎥</span></label></li>
+            <li><label class="check-item"><input type="checkbox" name="mv-item" value="bed" checked> 침대 1세트 <span class="check-meta">1.6㎥</span></label></li>
+            <li><label class="check-item"><input type="checkbox" name="mv-item" value="sofa" checked> 소파 (3인) <span class="check-meta">1.2㎥</span></label></li>
+            <li><label class="check-item"><input type="checkbox" name="mv-item" value="wardrobe" checked> 옷장 (3문+) <span class="check-meta">1.4㎥</span></label></li>
+            <li><label class="check-item"><input type="checkbox" name="mv-item" value="desk"> 책상·데스크 <span class="check-meta">0.4㎥</span></label></li>
+            <li><label class="check-item"><input type="checkbox" name="mv-item" value="dining" checked> 식탁 + 의자 4 <span class="check-meta">0.6㎥</span></label></li>
+            <li><label class="check-item"><input type="checkbox" name="mv-item" value="dresser"> 서랍장·화장대 <span class="check-meta">0.35㎥</span></label></li>
+            <li><label class="check-item"><input type="checkbox" name="mv-item" value="bike"> 자전거·유모차 등 <span class="check-meta">0.5㎥</span></label></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 결과 -->
+      <section class="panel result-panel is-sticky" aria-label="계산 결과">
+        <p class="panel-title">예상 결과</p>
+        <div class="result-main" id="mv-result-main">
+          <p class="label">권장 차량</p>
+          <p class="value" id="mv-truck">-</p>
+          <p class="sub" id="mv-result-sub">평수를 입력하면 권장 차량을 계산합니다.</p>
+        </div>
+        <div class="result-grid">
+          <div class="stat"><p class="label">5호 박스</p><p class="value" id="mv-boxes">-</p></div>
+          <div class="stat"><p class="label">예상 적재 부피</p><p class="value" id="mv-volume">-</p></div>
+          <div class="stat"><p class="label">권장 작업 인원</p><p class="value" id="mv-crew" style="font-size:17px">-</p></div>
+          <div class="stat"><p class="label">규모 구분</p><p class="value" id="mv-level" style="font-size:17px">-</p></div>
+        </div>
+        <ul class="breakdown" id="mv-breakdown"></ul>
+        <div class="note-box">
+          <strong>참고</strong> 5호 박스 1개는 약 0.06㎥(박스 0.048㎥ + 패킹 여유)로 계산했습니다. 실제 적재는 짐의 모양, 계단·사다리차 여부, 포장 범위에 따라 달라질 수 있으므로 정확한 견적은 업체 실측으로 확인하세요.
+        </div>
+      </section>
+    </div>
+
+    <!-- AdSense slot: approved code here -->
+
+    <!-- 디비디비딥 제휴 추천 영역: 모두이사(신규) / 용달이사참잘하는집 -->
+    <section class="promo" id="promo-moving" aria-labelledby="promo-moving-title">
+      <p class="promo-kicker">이사 견적 참고</p>
+      <h2 id="promo-moving-title">짐량이 나왔다면, 이사 견적부터 확인해 보세요</h2>
+      <p>같은 평수라도 이사 날짜, 사다리차 여부, 포장 범위에 따라 견적이 달라집니다. 아래에서 무료 견적 상담을 신청하면 조건에 맞는 상담을 받을 수 있습니다.</p>
+      <ul class="promo-points">
+        <li><strong>포장·반포장이사</strong>(모두이사): 이사 예정일이 신청일로부터 60일 이내이고, 만 19세 이상이며 제주도 지역이 아닌 경우 상담이 인정됩니다. 이사일 미정·단순 용달·타사 계약 후 신청은 제외됩니다.</li>
+        <li><strong>투룸 이상 소형 이사</strong>(용달이사참잘하는집): 가정이사는 투룸 이상 반포장·포장이사부터 인정되며, 짐만 옮기는 단순 운송은 제외됩니다. 이사 예정일은 신청일로부터 90일 이내여야 합니다.</li>
+      </ul>
+      <div class="promo-actions">
+        <a class="btn" href="https://dbdbdeep.com/ma/link.php?lncd=S00280362TC06157056Z" target="_blank" rel="sponsored nofollow noopener">포장·반포장이사 무료 견적 확인하기 →</a>
+        <a class="btn btn-ghost" href="https://dbdbdeep.com/ma/link.php?lncd=S00282570IC06157078N" target="_blank" rel="sponsored nofollow noopener">투룸 이상 소형이사 견적 확인하기 →</a>
+      </div>
+      <p class="promo-fine">제휴 링크 · 상담 승인 시 수수료 지급 (이용자 추가 비용 없음). 이 영역은 디비디비딥 제휴 마케팅 활동의 일환이며, 운영자는 (주)마케팅이즈로부터 경제적 대가를 받습니다. 링크를 통해 이동하면 상담 업체에 개인정보를 제공하게 됩니다.</p>
+    </section>
+  </div>
+
+  <div class="wrap wrap-narrow">
+    <article class="prose">
+      <h2>이사 짐량은 왜 차량 톤수보다 ‘부피’로 볼까요</h2>
+      <p>이사 견적에서 흔히 “1톤 차량”, “2.5톤 차량”처럼 트럭 톤수를 이야기하지만, 톤수는 차량이 실을 수 있는 무게 한도를 가리키는 이름일 뿐입니다. 실제 이사 짐의 양은 박스 수와 가전·가구가 차지하는 <strong>적재 부피(㎥)</strong>로 정해집니다. 같은 24평이라도 혼자 사는 집과 네 식구가 사는 집은 짐의 양이 두 배 가까이 차이 나고, 양문형 냉장고나 6인용 식탁이 있느냐에 따라 차량 한 대로 부족해질 수도 있습니다.</p>
+      <p>그래서 이 계산기는 세 단계로 짐량을 추정합니다. 첫째, 평수와 방 수로 기본 살림에서 나오는 5호 이사 박스 개수를 잡습니다. 둘째, 체크한 큰 가전·가구의 부피를 더합니다. 셋째, 합친 부피를 차량별 적재 한도와 비교해 가장 알맞은 차량과 작업 인원을 제안합니다. 예를 들어 24평 쓰리룸에 냉장고·세탁기·TV·침대·소파·옷장·식탁·김치냉장고·건조기·서랍장이 있다면 박스 약 66개와 가전·가구를 합쳐 11.8㎥, 3.5톤 트럭 한 대가 어울리는 규모로 나옵니다.</p>
+
+      <h2>계산식과 차량 기준</h2>
+      <ul>
+        <li><strong>5호 박스 수</strong> = 평수 × 2 + 방 수 × 6 (올림). 방 하나에 생활 짐 6박스, 바닥 면적 1평에 2박스를 기준으로 잡았습니다.</li>
+        <li><strong>박스 부피</strong> = 박스 수 × 0.06㎥. 5호 박스(가로 47 × 세로 33 × 높이 31cm) 자체가 약 0.048㎥이고, 접시·옷 같은 틈새와 패킹 여유를 더한 값입니다.</li>
+        <li><strong>총 적재 부피</strong> = 박스 부피 + 체크한 가전·가구 부피.</li>
+        <li><strong>권장 차량</strong> = 5㎥ 이하 1톤 용달, 7.5㎥ 이하 1.5~2톤, 10㎥ 이하 2.5톤, 15㎥ 이하 3.5톤, 24㎥ 이하 5톤, 그 이상은 5톤 2대 이상으로 봅니다.</li>
+      </ul>
+
+      <h2>평수별 예상 짐량 참고표</h2>
+      <div class="table-scroll">
+        <table class="data">
+          <thead>
+            <tr><th>평수</th><th>방 수</th><th>5호 박스</th><th>가전 포함 부피</th><th>권장 차량</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>8평</td><td>1 (원룸)</td><td class="num">22개</td><td class="num">약 4.8㎥</td><td>1톤 용달</td></tr>
+            <tr><td>15평</td><td>2 (투룸)</td><td class="num">42개</td><td class="num">약 8.0㎥</td><td>2.5톤</td></tr>
+            <tr><td>24평</td><td>3</td><td class="num">66개</td><td class="num">약 11.8㎥</td><td>3.5톤</td></tr>
+            <tr><td>34평</td><td>4</td><td class="num">92개</td><td class="num">약 16.8㎥</td><td>5톤</td></tr>
+            <tr><td>45평</td><td>5</td><td class="num">120개</td><td class="num">약 20.5㎥</td><td>5톤 (여유 적음)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>표의 부피는 왼쪽 계산기에 기본 체크된 가전·가구(냉장고, 세탁기, TV, 침대, 옷장, 식탁)에 각 평형대에서 흔한 품목을 더해 계산한 예시입니다. 같은 평수라도 사람 수와 가구 구성이 다르면 결과가 달라지니, 실제 집에 있는 큰 물건만 직접 체크해 정확하게 확인해 보세요.</p>
+
+      <h2>이사 견적 전에 정리하면 좋은 다섯 가지</h2>
+      <ol>
+        <li><strong>이사 날짜와 건물 유형</strong>: 출발지와 도착지의 엘리베이터 유무, 계단 작업, 사다리차가 필요한지, 주차 공간이 있는지 미리 적어 둡니다.</li>
+        <li><strong>큰 가전·가구 목록</strong>: 냉장고 크기, 침대 개수, 붙박이장 여부처럼 차량 크기를 좌우하는 품목을 따로 메모합니다.</li>
+        <li><strong>포장 범위</strong>: 모든 짐을 업체가 싸 주는 포장이사인지, 큰 가전만 포장하는 반포장인지, 운반만 하는 일반이사인지 정합니다.</li>
+        <li><strong>이동 거리와 시간대</strong>: 같은 시·군 내인지 장거리인지, 엘리베이터 예약 시간과 관리사무소 규정을 확인합니다.</li>
+        <li><strong>폐가전·폐가구 처리</strong>: 버릴 물건은 이사 전에 무상 방문 수거를 신청하거나 별도 처리 일정을 잡아 두면 이사 날짜를 줄일 수 있습니다.</li>
+      </ol>
+
+      <div class="callout">
+        <strong>알아 두세요.</strong> 이 계산기의 결과는 표준적인 가구 구성을 가정한 참고용 추정치입니다. 실제 차량 톤수와 작업 인원은 업체 실측, 이사 동선(계단·골목·주차), 포장 수준에 따라 달라질 수 있습니다. 계산 결과와 업체 견적이 크게 다르면 큰 가전·가구 목록과 계단 작업 여부를 업체에 빠짐없이 알려 주세요.
+      </div>
+    </article>
+
+    <section class="section" aria-labelledby="mv-check-title" style="padding-top:34px">
+      <h2 class="section-title" id="mv-check-title">이사 2주 전 체크리스트</h2>
+      <p class="section-lead">체크한 항목은 내 브라우저에만 저장됩니다. <strong>진행 <span data-progress="moving">0 / 10</span></strong></p>
+      <ul class="checks" data-checklist="moving" style="margin-top:14px">
+        <li><label class="check-item"><input type="checkbox" value="c1"> 이사 날짜와 차량 예약 확정</label></li>
+        <li><label class="check-item"><input type="checkbox" value="c2"> 관리사무소·엘리베이터·사다리차 확인</label></li>
+        <li><label class="check-item"><input type="checkbox" value="c3"> 전기·가스·수도 이전 신청</label></li>
+        <li><label class="check-item"><input type="checkbox" value="c4"> 인터넷·TV 설치 이전 예약</label></li>
+        <li><label class="check-item"><input type="checkbox" value="c5"> 주소 변경 (은행·카드·보험·공공요금)</label></li>
+        <li><label class="check-item"><input type="checkbox" value="c6"> 전입신고·확정일자 일정 확인</label></li>
+        <li><label class="check-item"><input type="checkbox" value="c7"> 폐가전·폐가구 정리 및 배출일 확인</label></li>
+        <li><label class="check-item"><input type="checkbox" value="c8"> 귀중품·서류 따로 챙길 가방 준비</label></li>
+        <li><label class="check-item"><input type="checkbox" value="c9"> 도어락 비밀번호·열쇠 인계 확인</label></li>
+        <li><label class="check-item"><input type="checkbox" value="c10"> 잔금·계약 조건 최종 확인</label></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <span class="foot-brand">STUDIONOUN · 생활 계산기</span>
+      <ul class="foot-links">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="about.html">소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="contact.html">문의</a></li>
+      </ul>
+    </div>
+    <p class="disclosure" id="disclosure">제휴·대가 고지: 본 페이지에는 디비디비딥(DBDBDeep) 제휴 마케팅 링크가 포함되어 있으며, 운영자는 (주)마케팅이즈로부터 경제적 대가(수수료)를 받을 수 있습니다. 이용자가 링크를 통해 상담·신청하더라도 추가 비용은 없으며, 개인정보는 이동한 상담 업체에 제공됩니다. 계산 결과는 참고용 추정치입니다.</p>
+    <p class="copyright">© 2026 StudioNoun. 문의: dkfqleldh4@gmail.com</p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+<script src="assets/calc/moving.js"></script>
+<script src="assets/pages/moving.js"></script>
+</body>
+</html>

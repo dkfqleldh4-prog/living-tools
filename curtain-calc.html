@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>커튼·블라인드 치수·폭수 계산기 (원단 폭·레일 길이) | 스튜디오노운</title>
+<meta name="description" content="창문 가로·세로(cm)만 입력하면 커튼 권장 레일 길이, 주름 배수(1.5배·2배·2.5배)별 필요 원단 폭과 원단 폭수, 블라인드 주문 크기를 계산하는 무료 도구. 실측 방법과 오차 줄이는 팁도 함께 확인하세요.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dkfqleldh4-prog.github.io/living-tools/curtain-calc.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="커튼·블라인드 치수·폭수 계산기">
+<meta property="og:description" content="창문 치수로 커튼 원단 폭·폭수와 블라인드 주문 크기를 계산합니다.">
+<meta property="og:locale" content="ko_KR">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "커튼·블라인드 치수·폭수 계산기",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "url": "https://dkfqleldh4-prog.github.io/living-tools/curtain-calc.html"
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 건너뛰기</a>
+
+<div class="notice-top" role="note">이 포스팅은 마케팅이즈 이벤트 참여를 위해 작성되었습니다.</div>
+
+<header class="site-head">
+  <div class="wrap site-head-inner">
+    <a class="brand" href="index.html" aria-label="스튜디오노운 생활 계산기 홈">
+      <span class="brand-mark">STUDIONOUN</span>
+      <span class="brand-sub">생활 계산기</span>
+    </a>
+    <nav class="nav" aria-label="계산기 목록">
+      <a href="index.html">홈</a>
+      <a href="moving-size.html">이사 짐량</a>
+      <a href="curtain-calc.html" aria-current="page">커튼·블라인드</a>
+      <a href="loan-calc.html">대출 이자</a>
+      <a href="salary-calc.html">실수령액</a>
+      <a href="area-convert.html">평↔㎡</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="현재 위치"><a href="index.html">홈</a> / 커튼·블라인드 계산기</nav>
+    <div class="page-head">
+      <h1>커튼·블라인드 치수·폭수 계산기</h1>
+      <p class="lead">창문 가로·세로 길이를 넣어 보세요. 커튼은 권장 레일 길이와 주름 배수별 필요 원단 폭·원단 폭수·완성 높이를, 블라인드는 창틀 안/밖 설치에 맞는 주문 크기를 계산해 드립니다.</p>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tool">
+      <section class="panel" aria-labelledby="ct-form-title">
+        <p class="panel-title" id="ct-form-title">창문 실측값 입력</p>
+
+        <div class="field" id="ct-size-field">
+          <div class="field-row">
+            <div class="field">
+              <label for="ct-width">창문 가로 <span class="hint">cm</span></label>
+              <div class="input-wrap">
+                <input id="ct-width" type="number" inputmode="decimal" min="1" max="2000" step="0.5" value="200" class="has-unit" aria-describedby="ct-error">
+                <span class="unit">cm</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="ct-height">창문 세로 <span class="hint">cm</span></label>
+              <div class="input-wrap">
+                <input id="ct-height" type="number" inputmode="decimal" min="1" max="2000" step="0.5" value="150" class="has-unit">
+                <span class="unit">cm</span>
+              </div>
+            </div>
+          </div>
+          <p class="input-error" id="ct-error" role="alert"></p>
+        </div>
+
+        <div class="field">
+          <span class="label">설치 방식</span>
+          <div class="segmented" role="radiogroup" aria-label="설치 방식">
+            <label><input type="radio" name="ct-type" value="curtain" checked><span>커튼</span></label>
+            <label><input type="radio" name="ct-type" value="blind"><span>블라인드</span></label>
+          </div>
+        </div>
+
+        <div id="ct-curtain-opts">
+          <div class="field">
+            <span class="label">주름 배수 <span class="hint">풍성함 조절</span></span>
+            <div class="segmented" role="radiogroup" aria-label="주름 배수">
+              <label><input type="radio" name="ct-pleat" value="1.5"><span>1.5배</span></label>
+              <label><input type="radio" name="ct-pleat" value="2" checked><span>2배 (나비주름)</span></label>
+              <label><input type="radio" name="ct-pleat" value="2.5"><span>2.5배</span></label>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">커튼 길이</span>
+            <div class="segmented" role="radiogroup" aria-label="커튼 길이">
+              <label><input type="radio" name="ct-length" value="below" checked><span>창틀 아래 20cm</span></label>
+              <label><input type="radio" name="ct-length" value="sill"><span>창틀에 맞춤</span></label>
+              <label><input type="radio" name="ct-length" value="floor"><span>바닥까지</span></label>
+            </div>
+          </div>
+
+          <div class="field" id="ct-floor-field" hidden>
+            <label for="ct-floor-h">레일 위치에서 바닥까지 높이 <span class="hint">cm</span></label>
+            <div class="input-wrap">
+              <input id="ct-floor-h" type="number" inputmode="decimal" min="1" max="2000" step="0.5" value="230" class="has-unit">
+              <span class="unit">cm</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="ct-blind-opts" hidden>
+          <div class="field">
+            <span class="label">블라인드 설치 위치</span>
+            <div class="segmented" role="radiogroup" aria-label="블라인드 설치 위치">
+              <label><input type="radio" name="ct-mount" value="inside" checked><span>창틀 안쪽</span></label>
+              <label><input type="radio" name="ct-mount" value="outside"><span>창틀 밖 (겉면)</span></label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel result-panel is-sticky" aria-label="계산 결과">
+        <p class="panel-title">예상 결과</p>
+        <div class="result-main" id="ct-result-main">
+          <p class="label" id="ct-main-label">필요 원단 · 주문 크기</p>
+          <p class="value" id="ct-main-value">-</p>
+          <p class="sub" id="ct-main-sub">창문 가로·세로를 입력하면 필요 원단 폭을 계산합니다.</p>
+        </div>
+        <div class="result-grid">
+          <div class="stat"><p class="label">레일 길이 · 주문 가로</p><p class="value" id="ct-width-res">-</p></div>
+          <div class="stat"><p class="label">완성 높이 · 주문 세로</p><p class="value" id="ct-height-res">-</p></div>
+          <div class="stat is-wide"><p class="label" id="ct-extra-label">필요 원단 폭</p><p class="value" id="ct-extra">-</p></div>
+        </div>
+        <ul class="breakdown" id="ct-breakdown"></ul>
+        <div class="note-box" id="ct-note"><strong>참고</strong> 계산 결과는 일반적인 시공 기준을 적용한 참고값입니다. 원단 종류와 업체 제작 방식에 따라 달라질 수 있으니 주문 전 업체 실측·상담을 권합니다.</div>
+      </section>
+    </div>
+
+    <!-- AdSense slot: approved code here -->
+
+    <!-- 디비디비딥 제휴 추천 영역: 커튼/블라인드 커튼명장 -->
+    <section class="promo" id="promo-curtain" aria-labelledby="promo-curtain-title">
+      <p class="promo-kicker">맞춤 커튼·블라인드 상담</p>
+      <h2 id="promo-curtain-title">치수가 나왔다면, 맞춤 시공 상담을 받아 보세요</h2>
+      <p>같은 창문도 원단·주름·블라인드 종류에 따라 가격과 느낌이 크게 달라집니다. 실측과 시공까지 맡기려면 전문 업체 상담이 가장 정확합니다.</p>
+      <ul class="promo-points">
+        <li>거실커튼, 침실커튼, 암막커튼, 우드·콤비 블라인드 등 맞춤 제작과 설치 상담을 무료로 받아볼 수 있습니다.</li>
+        <li>상담 신청 시 미성년자, 중복 신청, 연락이 되지 않는 번호는 상담이 인정되지 않을 수 있습니다.</li>
+      </ul>
+      <div class="promo-actions">
+        <a class="btn btn-block" href="https://dbdbdeep.com/ma/link.php?lncd=S00281518OC06157065K" target="_blank" rel="sponsored nofollow noopener">커튼·블라인드 무료 상담·견적 확인하기 →</a>
+      </div>
+      <p class="promo-fine">제휴 링크 · 상담 승인 시 수수료 지급 (이용자 추가 비용 없음). 이 영역은 디비디비딥 제휴 마케팅 활동의 일환이며, 운영자는 (주)마케팅이즈로부터 경제적 대가를 받습니다. 링크를 통해 이동하면 상담 업체에 개인정보를 제공하게 됩니다.</p>
+    </section>
+  </div>
+
+  <div class="wrap wrap-narrow">
+    <article class="prose">
+      <h2>커튼 원단 폭은 ‘완성 폭 × 주름 배수’로 계산합니다</h2>
+      <p>커튼은 원단을 펼쳐서 그대로 다는 것이 아니라, 일정한 비율로 주름을 잡아 창문에 겁니다. 그래서 필요한 원단의 양은 완성된 커튼의 가로 길이보다 훨씬 많습니다. 주름을 잡는 비율을 <strong>주름 배수</strong>라고 하며, 완성 폭에 배수를 곱한 값이 필요한 원단의 총 폭입니다. 예를 들어 창문 가로가 200cm라면 레일에 좌우 여유 10cm씩을 더해 220cm가 되고, 2배 주름이라면 원단은 440cm가 필요합니다.</p>
+      <p>주름 배수는 보통 1.5배, 2배, 2.5배 중에서 고릅니다. 1.5배는 주름이 적어 깔끔하고 관리가 쉬우며, 2배는 나비주름으로 불리는 가장 일반적인 표준입니다. 2.5배는 주름이 촘촘해 호텔 커튼처럼 풍성해 보이지만 원단 값과 세탁 부피가 늘어납니다. 이 계산기는 선택한 배수에 맞춰 원단 총 폭을 계산하고, 2짝으로 나눴을 때 한 짝에 필요한 폭과 흔히 쓰는 원단 폭(280cm·140cm) 기준 폭수까지 함께 보여 줍니다.</p>
+
+      <h2>창문 실측, 이렇게 재세요</h2>
+      <ol>
+        <li><strong>가로</strong>: 창틀 안쪽 가로를 맨 위·가운데·아래 세 곳에서 재고, 가장 짧은 값을 씁니다. 창틀이 수평이 아닐 때 커튼이 꺾이지 않게 하기 위해서입니다.</li>
+        <li><strong>세로</strong>: 창틀 안쪽 세로를 왼쪽·가운데·오른쪽 세 곳에서 재고, 가장 짧은 값을 씁니다.</li>
+        <li><strong>레일 위치</strong>: 창틀 위 벽면이나 천장에 레일을 다는 경우, 레일 중심에서 바닥까지의 높이를 따로 적어 둡니다. 바닥까지 내려오는 커튼은 이 높이에서 1~2cm 짧게 만드는 경우가 많습니다.</li>
+        <li><strong>방해물 확인</strong>: 창문 손잡이, 에어컨, 콘센트, 난방기구처럼 커튼이 걸릴 수 있는 것을 먼저 확인합니다.</li>
+      </ol>
+
+      <h2>블라인드 주문 크기는 설치 위치에 따라 달라집니다</h2>
+      <p>블라인드는 커튼과 달리 주름이 없어서 <strong>주문한 크기가 곧 완성 크기</strong>입니다. 창틀 안쪽에 다는 것이 기본이며, 이때 실측값에서 가로·세로 각 1cm 정도를 빼야 브라켓과 블라인드가 창틀 안에 여유 있게 들어갑니다. 창틀 밖 겉면에 다는 방식은 빛샘을 줄이는 대신 벽면 여유가 필요합니다. 이 계산기는 창틀 밖 설치 시 가로를 좌우 5cm씩(합 10cm), 세로를 위 10cm·아래 5cm(합 15cm) 크게 잡습니다. 다만 제조사마다 여유 기준이 조금씩 다르므로, 주문 전에 판매처 안내를 한 번 더 확인하는 것이 안전합니다.</p>
+
+      <h2>자주 하는 실수 네 가지</h2>
+      <ul>
+        <li><strong>실측값을 그대로 주문</strong>: 커튼은 주름 배수를 곱하지 않으면 창문을 다 덮지 못하고, 블라인드는 창틀 안에 끼지 않을 수 있습니다.</li>
+        <li><strong>레일 길이를 창문과 똑같이</strong>: 레일이 창틀과 같은 길이면 커튼 양옆으로 빛이 새기 쉽습니다. 좌우로 10cm씩 여유를 두는 것이 일반적입니다.</li>
+        <li><strong>높이 여유를 빼먹기</strong>: 창틀 아래 15~20cm까지 내려오게 하면 커튼이 더 안정돼 보이고, 바닥 먼지도 덜 묻습니다.</li>
+        <li><strong>원단 폭을 확인하지 않기</strong>: 원단마다 폭이 140cm, 280cm 등으로 달라서 같은 총 폭이라도 폭수가 달라집니다.</li>
+      </ul>
+
+      <div class="callout">
+        <strong>알아 두세요.</strong> 이 계산기의 결과는 일반적인 시공 기준(레일 좌우 여유 10cm, 주름 1.5~2.5배, 블라인드 창틀 안 −1cm·밖 +10/+15cm)을 적용한 참고치입니다. 실제 제작은 원단 종류, 패턴 방향(세로·가로 무늬), 이음 방식, 브라켓 구조에 따라 달라집니다. 정확한 크기는 업체 방문 실측으로 확정하세요.
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-top">
+      <span class="foot-brand">STUDIONOUN · 생활 계산기</span>
+      <ul class="foot-links">
+        <li><a href="index.html">홈</a></li>
+        <li><a href="about.html">소개</a></li>
+        <li><a href="privacy.html">개인정보처리방침</a></li>
+        <li><a href="contact.html">문의</a></li>
+      </ul>
+    </div>
+    <p class="disclosure" id="disclosure">제휴·대가 고지: 본 페이지에는 디비디비딥(DBDBDeep) 제휴 마케팅 링크가 포함되어 있으며, 운영자는 (주)마케팅이즈로부터 경제적 대가(수수료)를 받을 수 있습니다. 이용자가 링크를 통해 상담·신청하더라도 추가 비용은 없으며, 개인정보는 이동한 상담 업체에 제공됩니다. 계산 결과는 참고용 추정치입니다.</p>
+    <p class="copyright">© 2026 StudioNoun. 문의: dkfqleldh4@gmail.com</p>
+  </div>
+</footer>
+<script src="assets/app.js"></script>
+<script src="assets/calc/curtain.js"></script>
+<script src="assets/pages/curtain.js"></script>
+</body>
+</html>

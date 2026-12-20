@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dkfqleldh4-prog.github.io/living-tools/sitemap.xml

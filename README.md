@@ -1,7 +1,7 @@
 # 스튜디오노운 생활 계산기 (utility-site)
 
 무료 정적 호스팅(GitHub Pages)에 그대로 올릴 수 있는 **무료 웹 계산기·유틸리티 사이트**입니다.
-Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 5종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·커튼명장·용달이사참잘하는집 3종만)으로 구성했습니다.
+Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 5종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·용달이사참잘하는집·모두클린 3종만)으로 구성했습니다.
 
 - 브랜드: **STUDIONOUN · 생활 계산기** (스튜디오노운 톤 — 웜 뉴트럴, 에디토리얼, 배너·팝업 없음)
 - 기술: 순수 HTML/CSS/Vanilla JS. 빌드 도구·외부 서버·유료 API·외부 폰트/이미지 0. 계산은 100% 브라우저 안에서 수행
@@ -14,7 +14,7 @@ Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라�
 work/utility-site/
 ├─ index.html              메인 허브 (검색·카테고리 칩·계산기 카드 5개·FAQ)
 ├─ moving-size.html        이사 평수·짐량·예상 톤수 계산기 + 이사 체크리스트 + 제휴 추천
-├─ curtain-calc.html       커튼·블라인드 치수·폭수 계산기 + 제휴 추천
+├─ curtain-calc.html       커튼·블라인드 치수·폭수 계산기 (제휴 추천 없음 — 2026-12-21 커튼명장 종료로 제거)
 ├─ loan-calc.html          대출 이자·월 상환액 계산기 (3방식 비교 + 월별 상환표)
 ├─ salary-calc.html        월급 실수령액 간이 계산기 (2026년 요율)
 ├─ area-convert.html       평 ↔ ㎡ 변환기 & 가전 설치 공간 체크
@@ -40,13 +40,15 @@ work/utility-site/
 
 ## 제휴(디비디비딥) 연결 — 정확한 홍보 URL
 
-출처: `work/cpa/dbdbdeep-my-links.md` (2026-12-20 03:26~03:29 생성, 캠페인명 `스튜디오노운`).
+출처: `work/cpa/dbdbdeep-my-links.md` (2026-12-20 03:26~03:29 생성 + 모두클린(신규) 2026-12-21 01:01 생성, 캠페인명 `스튜디오노운`).
 
 | 페이지 | 캠페인 (ms_code) | 홍보 URL | 버튼 문구 |
 |---|---|---|---|
 | `moving-size.html` | 모두이사 (신규) `S00280362T` | `https://dbdbdeep.com/ma/link.php?lncd=S00280362TC06157056Z` | 포장·반포장이사 무료 견적 확인하기 → |
 | `moving-size.html` | 용달이사참잘하는집 `S00282570I` | `https://dbdbdeep.com/ma/link.php?lncd=S00282570IC06157078N` | 투룸 이상 소형이사 견적 확인하기 → |
-| `curtain-calc.html` | 커튼/블라인드 커튼명장 `S00281518O` | `https://dbdbdeep.com/ma/link.php?lncd=S00281518OC06157065K` | 커튼·블라인드 무료 상담·견적 확인하기 → |
+| `moving-size.html` | 모두클린(신규) `S00281433E` | `https://dbdbdeep.com/ma/link.php?lncd=S00281433EC06160243R` | 입주·인테리어 청소 무료 견적 확인하기 → |
+
+- **2026-12-21 변경**: `커튼/블라인드 커튼명장`(`S00281518O`)이 총잔여DB 0건으로 종료되어 `curtain-calc.html`의 제휴 추천 영역과 링크를 전부 제거했습니다(제휴 링크 없음, 계산기·본문은 유지). 이사 준비 흐름에 맞춰 `moving-size.html` 제휴 추천 영역에 `모두클린(신규)` 입주·인테리어 청소 링크를 추가했습니다.
 
 필수 고지 (모든 페이지 상단 첫 표시 요소 + 제휴 페이지 하단):
 
@@ -66,7 +68,7 @@ work/utility-site/
 
 - 모두이사: 이사 예정일 60일 이내, 만 19세 이상, 제주도 제외, 이사일 미정·단순 용달·타사 계약 후 신청 제외
 - 용달이사참잘하는집: 가정이사 투룸 이상 반포장·포장이사만 인정, 단순 운송 제외, 이사 예정일 90일 이내
-- 커튼명장: 맞춤 커튼·블라인드 상담, 미성년자·중복 신청 불인정
+- 모두클린(신규): 입주·이사·인테리어·사업장 청소 및 전문·코팅 시공, 청소 희망일이 신청일로부터 60일 이내, 만 19세 이상, 해외 거주자 불가. 고객 오인 가능성이 있는 할인 문구 사용 금지(페이지에 할인·이벤트·최저가 표현 없음)
 
 ## 계산식 근거
 
@@ -197,7 +199,7 @@ python3 work/utility-site/qa/verify.py
 | 구분 | 내용 | 결과 |
 |---|---|---|
 | 10개 페이지 | 상태 200, 실패 요청·콘솔/페이지 오류 0, 내부 링크·자산 존재, 상단 고지 문구·첫 표시 위치, 푸터 대가 고지, canonical/description/lang, 한글 본문 최소 글자 수, 금지 문자열 0, 320/360/390/768/1280px 가로 오버플로 0 | 10/10 PASS |
-| 제휴 CTA | DBDBDeep 링크 3종 정확한 URL·`sponsored nofollow noopener`·`_blank`, 링크 원본 텍스트 비노출, 다른 페이지에 DBDBDeep 링크 부재 | PASS |
+| 제휴 CTA | `moving-size.html` DBDBDeep 링크 3종(모두이사·용달이사·모두클린) 정확한 URL·`sponsored nofollow noopener`·`_blank`, 링크 원본 텍스트 비노출, 다른 페이지(빈 추천 영역이 된 `curtain-calc.html` 포함)에 DBDBDeep 링크 부재, 종료된 커튼명장 문자열 0 | PASS |
 | moving 로직 | 9개 정상 케이스(원룸~300평·소수 평수·빈 체크) Python 독립 구현과 비교 + 6개 오류 입력 | PASS |
 | curtain 로직 | 커튼 4케이스(배수 1.5/2/2.5·길이 3종·소수)·블라인드 4케이스 + 6개 오류 입력 | PASS |
 | loan 로직 | 13케이스(3방식·금리 0%·1개월·600개월·99%·25억) 월별 합계·잔액 0 검증 + 10개 오류 입력 | PASS |
@@ -212,4 +214,4 @@ python3 work/utility-site/qa/verify.py
 - 2027년 요율 개정 시: `assets/calc/salary.js`의 `RATES`(요율·상하한), `salary-calc.html`의 요율표·설명 문구, `ds=2026` 표기를 함께 갱신
 - 이사 부피·차량 기준(`assets/calc/moving.js`의 `ITEMS`·`TRUCKS`)을 바꾸면 `moving-size.html`의 체크박스 `check-meta`·안내 표·본문 설명도 같이 수정
 - 커튼·블라인드 여유 기준(`assets/calc/curtain.js`)을 바꾸면 `curtain-calc.html`의 「알아 두세요」 문구도 같이 수정
-- 디비디비딥 캠페인 URL이 바뀌면 `moving-size.html`(2곳)·`curtain-calc.html`(1곳)의 `href`와 `qa/verify.py`의 `DBDB` 상수만 교체 후 재검증
+- 디비디비딥 캠페인 URL이 바뀌면 `moving-size.html`(3곳)의 `href`와 `qa/verify.py`의 `DBDB` 상수만 교체 후 재검증

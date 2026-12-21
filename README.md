@@ -5,8 +5,9 @@ Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라�
 
 - 브랜드: **STUDIONOUN · 생활 계산기** (스튜디오노운 톤 — 웜 뉴트럴, 에디토리얼, 배너·팝업 없음)
 - 기술: 순수 HTML/CSS/Vanilla JS. 빌드 도구·외부 서버·유료 API·외부 폰트/이미지 0. 계산은 100% 브라우저 안에서 수행
-- 광고 슬롯: 가짜 광고 박스나 빈 placeholder 없이 HTML 주석 `<!-- AdSense slot: approved code here -->`만 위치 표시 (index·계산기 5개 페이지)
-- 기준일: 2026-12-20
+- 광고 슬롯: 개발용 주석·빈 placeholder 없음 (2026-12-21 제거) — AdSense 등 광고 코드는 게재 승인 후 삽입 예정
+- SEO·GEO(2026-12-21): OG/Twitter 카드, `og-image.png`(1200×630), `favicon.ico`·`favicon.svg`·`apple-touch-icon.png`, `theme-color`, FAQPage·Organization·BreadcrumbList JSON-LD, `llms.txt` 추가. 모든 HTML 주석 제거
+- 기준일: 2026-12-20 (사이트 개설·계산 기준 확인일)
 
 ## 파일 구조
 
@@ -24,6 +25,9 @@ work/utility-site/
 ├─ 404.html                페이지 없음 (noindex)
 ├─ robots.txt              전체 허용 + sitemap
 ├─ sitemap.xml             9개 URL (canonical 기준)
+├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 5종·기준 연도 2026)
+├─ og-image.png            1200×630 소셜 미리보기 이미지
+├─ favicon.ico / favicon.svg / apple-touch-icon.png
 ├─ .nojekyll               GitHub Pages Jekyll 처리 생략
 ├─ assets/
 │  ├─ style.css            공통 스타일 (모바일 우선, 390·768·1280 대응)
@@ -52,7 +56,7 @@ work/utility-site/
 
 필수 고지 (모든 페이지 상단 첫 표시 요소 + 제휴 페이지 하단):
 
-- 상단: `이 포스팅은 마케팅이즈 이벤트 참여를 위해 작성되었습니다.` (`.notice-top`, 본문 첫 블록)
+- 상단: `제휴 고지 · 일부 페이지에 제휴 마케팅 링크가 포함되어 있으며, 운영자는 (주)마케팅이즈로부터 경제적 대가(수수료)를 받을 수 있습니다. 이용자 추가 비용은 없습니다.` (`.notice-top`, 모든 페이지)
 - 제휴 페이지 하단(`footer .disclosure`): 디비디비딥 제휴 마케팅 활동, (주)마케팅이즈로부터 경제적 대가(수수료) 수령, 이용자 추가 비용 없음, 개인정보 제공처(이동한 상담 업체) 명시
 - 추천 영역(`.promo`) 바로 아래에도 `제휴 링크 · 상담 승인 시 수수료 지급 (이용자 추가 비용 없음)` 문구
 - 모든 제휴 CTA: `target="_blank" rel="sponsored nofollow noopener"`, 링크 원본 URL은 화면에 노출하지 않음
@@ -147,12 +151,12 @@ work/utility-site/
 - [x] 각 페이지 오리지널 한국어 본문 (한글 글자 수: index 957 / moving 2,053 / curtain 1,806 / loan 1,478 / salary 1,655 / area 1,520 / about 1,052 / privacy 1,104 / contact 588)
 - [x] 필수 정책 페이지: 개인정보처리방침(쿠키·제3자 광고·옵트아웃 안내 포함), 소개(운영자·원칙·제휴 고지), 문의(이메일 `dkfqleldh4@gmail.com`)
 - [x] 사이트 구조: 허브 + 내비게이션 + 푸터 링크, 모바일 반응형(320~1280px 가로 오버플로 0)
-- [x] `sitemap.xml`, `robots.txt`, `canonical`, `meta description`, Open Graph, JSON-LD(WebApplication/WebSite)
-- [x] 제휴·광고 고지: 상단 문구 + 추천 영역 즉시 아래 고지 + 푸터 대가 고지
-- [x] 광고 슬롯은 주석만 (`<!-- AdSense slot: approved code here -->`) — 승인 후 승인 코드로 교체할 위치: `index.html` 카드 그리드 아래, 각 계산기 페이지의 결과 패널과 추천 영역(또는 가이드) 사이
+- [x] `sitemap.xml`, `robots.txt`, `llms.txt`, `canonical`, `meta description`, Open Graph·Twitter 카드, `og-image.png`, 파비콘, JSON-LD(WebSite·Organization·FAQPage·WebApplication·BreadcrumbList)
+- [x] 제휴·광고 고지: 상단 문구 + 추천 영역 즉시 아래 고지 + 푸터 대가 고지 (고지 주체 `(주)마케팅이즈`로 통일)
+- [x] 광고 슬롯: 개발용 주석 제거됨(2026-12-21) — 승인 후 광고 코드는 index 카드 그리드 아래, 각 계산기 결과 패널과 안내 영역 사이에 삽입
 - [ ] (사용자) Google AdSense 계정으로 사이트 URL 제출 — 배포 후 `https://dkfqleldh4-prog.github.io/living-tools/`
 - [ ] (사용자) 애드센스 `ads.txt` 발급 시 사이트 루트에 추가 (게시자 ID 확인 후)
-- [ ] (사용자) 승인 후 각 계산기 페이지 AdSense 주석 위치에 승인 코드 삽입(또는 `<head>` 공통 스크립트 추가)
+- [ ] (사용자) 승인 후 광고 코드 삽입(또는 `<head>` 공통 스크립트 추가)
 - [ ] (사용자) Search Console·네이버 서치어드바이저에 sitemap 제출 (선택, 선택 시 배포 URL 기준)
 
 ## GitHub Pages 배포 (외부 저장소 생성/푸시는 하지 않은 상태)

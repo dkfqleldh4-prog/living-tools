@@ -1,0 +1,26 @@
+# 스튜디오노운 생활 계산기 (StudioNoun Living Tools)
+
+> 브라우저에서 바로 쓰는 무료 생활 계산기 5종입니다. 회원가입·앱 설치가 필요 없고, 모든 계산은 방문자의 기기(브라우저) 안에서만 처리되어 입력값이 서버로 전송·저장되지 않습니다.
+> 기준 연도: 2026년 (요율·환산 기준 확인일 2026-12-20, 사이트 개설 2026-12-20). 운영: 스튜디오노운(StudioNoun) · 문의: dkfqleldh4@gmail.com
+> 사이트 URL: https://dkfqleldh4-prog.github.io/living-tools/
+
+## 계산기 5종
+
+- [이사 평수·짐량·예상 톤수 계산기](https://dkfqleldh4-prog.github.io/living-tools/moving-size.html): 평수와 방 수, 큰 가전·가구를 체크하면 5호 박스 개수, 적재 부피(㎥), 권장 트럭 톤수를 계산합니다. 평수별 참고표, 이사 2주 전 체크리스트, 디비디비딥 제휴 견적 링크(모두이사·용달이사참잘하는집·모두클린)가 포함되어 있습니다.
+- [커튼·블라인드 치수·폭수 계산기](https://dkfqleldh4-prog.github.io/living-tools/curtain-calc.html): 창문 가로·세로(cm)로 권장 레일 길이, 주름 배수(1.5배·2배·2.5배)별 필요 원단 폭과 원단 폭수, 블라인드 주문 크기를 계산합니다.
+- [대출 이자·월 상환액 계산기](https://dkfqleldh4-prog.github.io/living-tools/loan-calc.html): 원리금균등·원금균등·만기일시 세 방식의 월 상환액과 총이자를 비교하고 월별 상환표를 보여 줍니다.
+- [월급 실수령액 간이 계산기](https://dkfqleldh4-prog.github.io/living-tools/salary-calc.html): 2026년 4대보험 요율(국민연금 9.5%, 건강보험 7.19%, 장기요양보험 건강보험료의 13.14%, 고용보험 1.8%)과 근로소득세를 반영해 예상 실수령액을 계산합니다. 출처: 국민건강보험공단, 4대사회보험 정보연계센터, 국세청, 최저임금위원회.
+- [평 ↔ ㎡ 변환기 & 가전 설치 공간 체크](https://dkfqleldh4-prog.github.io/living-tools/area-convert.html): 1평=3.3058㎡ 기준 양방향 변환, 대표 평형표, 냉장고·세탁기 등 가전 설치 여유 공간 판정을 제공합니다.
+
+## 운영·정책 페이지
+
+- [소개](https://dkfqleldh4-prog.github.io/living-tools/about.html): 운영 원칙, 계산 근거, 제휴·광고 고지, 운영자 정보
+- [개인정보처리방침](https://dkfqleldh4-prog.github.io/living-tools/privacy.html): 입력값 미전송, 브라우저 저장소(localStorage) 사용, 쿠키·제3자 광고 안내
+- [문의](https://dkfqleldh4-prog.github.io/living-tools/contact.html): 이메일 문의 안내
+
+## 꼭 알아 둘 점
+
+- 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 견적·급여명세서·금융기관 약정·계약서 면적이 우선합니다.
+- 일부 페이지에는 디비디비딥(DBDBDeep) 제휴 마케팅 링크가 포함되어 있으며, 운영자는 (주)마케팅이즈로부터 경제적 대가(수수료)를 받을 수 있습니다. 이용자에게 추가 비용은 없습니다.
+- 사이트에는 분석 스크립트(GA4, 픽셀 등)가 설치되어 있지 않으며, 계산기 입력값을 서버로 보내지 않습니다.
+- 사이트맵: https://dkfqleldh4-prog.github.io/living-tools/sitemap.xml

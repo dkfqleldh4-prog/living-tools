@@ -1,7 +1,7 @@
 # 스튜디오노운 생활 계산기 (utility-site)
 
 무료 정적 호스팅(GitHub Pages)에 그대로 올릴 수 있는 **무료 웹 계산기·유틸리티 사이트**입니다.
-Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 5종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·용달이사참잘하는집·모두클린 3종만)으로 구성했습니다.
+Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 7종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·용달이사참잘하는집·모두클린 3종)과 대형가전 카탈로그(reborn-catalog.shop) CTA로 구성했습니다.
 
 - 브랜드: **STUDIONOUN · 생활 계산기** (스튜디오노운 톤 — 웜 뉴트럴, 에디토리얼, 배너·팝업 없음)
 - 기술: 순수 HTML/CSS/Vanilla JS. 빌드 도구·외부 서버·유료 API·외부 폰트/이미지 0. 계산은 100% 브라우저 안에서 수행
@@ -13,9 +13,11 @@ Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라�
 
 ```
 work/utility-site/
-├─ index.html              메인 허브 (검색·카테고리 칩·계산기 카드 5개·FAQ)
+├─ index.html              메인 허브 (검색·카테고리 칩·계산기 카드 7개·FAQ)
 ├─ moving-size.html        이사 평수·짐량·예상 톤수 계산기 + 이사 체크리스트 + 제휴 추천
-├─ curtain-calc.html       커튼·블라인드 치수·폭수 계산기 (제휴 추천 없음 — 2026-12-21 커튼명장 종료로 제거)
+├─ curtain-calc.html       커튼·블라인드 치수·폭수 계산기 (2026-12-21 커튼명장 종료로 제휴 제거, 2026-12-21 후속 전환 카드 추가)
+├─ appliance-fit.html      신혼·입주 가전 3초 진단기 (TV·냉장고·세탁/건조기 추천 + 재본 카탈로그·모두클린 CTA)
+├─ appliance-electricity.html 가전 1회·월 전기요금 계산기 (2026 한전 주택용 저압 누진제 + 재본 카탈로그·모두클린 CTA)
 ├─ loan-calc.html          대출 이자·월 상환액 계산기 (3방식 비교 + 월별 상환표)
 ├─ salary-calc.html        월급 실수령액 간이 계산기 (2026년 요율)
 ├─ area-convert.html       평 ↔ ㎡ 변환기 & 가전 설치 공간 체크
@@ -24,8 +26,8 @@ work/utility-site/
 ├─ contact.html            문의 (dkfqleldh4@gmail.com)
 ├─ 404.html                페이지 없음 (noindex)
 ├─ robots.txt              전체 허용 + sitemap
-├─ sitemap.xml             9개 URL (canonical 기준)
-├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 5종·기준 연도 2026)
+├─ sitemap.xml             11개 URL (canonical 기준)
+├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 7종·기준 연도 2026)
 ├─ og-image.png            1200×630 소셜 미리보기 이미지
 ├─ favicon.ico / favicon.svg / apple-touch-icon.png
 ├─ .nojekyll               GitHub Pages Jekyll 처리 생략
@@ -33,9 +35,9 @@ work/utility-site/
 │  ├─ style.css            공통 스타일 (모바일 우선, 390·768·1280 대응)
 │  ├─ app.js               숫자 포맷·체크리스트 localStorage·허브 검색/필터
 │  ├─ calc/                순수 계산 로직 (브라우저 + Node 공용, 의존성 0)
-│  │  ├─ moving.js  curtain.js  loan.js  salary.js  area.js
+│  │  ├─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js
 │  └─ pages/               페이지 ↔ 계산 로직 연결 (DOM 렌더링·검증 메시지)
-│     └─ moving.js  curtain.js  loan.js  salary.js  area.js
+│     └─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js
 └─ qa/
    ├─ verify.py            Playwright(Chromium) 자동 검증 스크립트
    ├─ qa-report.json       최근 검증 결과 (ALL PASS)
@@ -65,7 +67,8 @@ work/utility-site/
 
 - `더리본 가전결합상조` 링크 없음 (사용자 직통 사업과 분리 — HTML 전체에 '더리본' 문자열 0)
 - `[당근전용] 넥센타이어 렌탈`, `픽클AI 인터넷 교체` 없음 (사전검수·채널 제한 대상)
-- `reborn-catalog.shop`, `living-guide` 저장소/사이트와는 무관 (수정·참조 없음)
+- `living-guide` 저장소/사이트와는 무관 (수정·참조 없음)
+- `reborn-catalog.shop`은 2026-12-23 추가된 `appliance-fit.html`·`appliance-electricity.html`의 결과 직후 1순위 CTA로만 연결 (저장소 코드 수정·참조 없음, 링크만 배치)
 - 모두이사 금지 사항인 모델(배우) 이미지·이름 없음 (사이트 전체 이미지 0개, 인라인 SVG 아이콘만)
 
 캠페인 규칙을 사용자 눈높이로 안내한 내용(제휴 영역 `promo-points`):
@@ -145,9 +148,32 @@ work/utility-site/
 - 판정: 관례적 최소 여유(좌우 각 5cm·뒤 5cm·위 10cm) 대비 `여유 충분 / 여유 부족 / 공간 부족` 3단계
 - 한계: 여유 기준은 관례값이며 모델별 설치 설명서·판매처 안내가 우선임을 페이지에 명시
 
+### 6) 신혼·입주 가전 3초 진단기 (`assets/calc/appliance.js`) — 2026-12-23 추가
+
+- 입력: 집 평형(10/20/30/40평대), 거주 인원(1/2/3~4/5인+), 소파~TV 시청거리(1.5~4.5m, 0.1m 단위)
+- TV: `<2.0m` 50~55인치 / `<2.5m` 55~65인치 / `<3.0m` 65~75인치 / `<3.6m` 75~85인치 / `≥3.6m` 85인치+
+- 냉장고: 1인·10평대 300~500L / 2인 이하·20평대 이하 600~820L / 4인 이하·30평대 이하 820~870L / 그 외 870L+ (대용량)
+- 세탁·건조기: 1인 세탁 12~15kg·건조 9~10kg / 2인 21~24·17~20 / 3~4인 24~25·20 / 5인+ 25kg+·20~22kg
+- 월 예상 전력량: `low = 48 + 인원 × 10 + (30평대 이상 ? 12 : 0)`, `high = low + 24` → `약 low~high kWh` (3종 합산·효율 1등급 기준 참고치)
+- 체크 포인트: 10평대 이하 / 2인 신혼 / 그 외에 따라 3종 문구 전환
+- 입력 검증: 평형·인원 목록 외 값, 시청거리 1.5~4.5m 범위 밖 → 오류
+- 결과 직후 CTA: 1순위 `https://reborn-catalog.shop/`(대형가전 217종 카탈로그·상담), 2순위 모두클린(`S00281433EC06160243R`, 60일·제휴 고지)
+
+### 7) 가전 1회·월 전기요금 계산기 (`assets/calc/appliance-electricity.js`) — 2026-12-23 추가
+
+- 품목 프리셋(한국에너지공단 2024년 이후 신고 모델 중앙값, 2026-11 기준): 건조기 20kg+ 2,112Wh×12회 / 건조기 12kg 이하 1,171Wh×12회 / 식기세척기 13인용+ 621Wh×30회 / 식기세척기 7~12인용 777Wh×30회 / 드럼세탁기 20kg+ 423Wh×20회 / 통돌이 12kg 이하 81Wh×20회
+- 추가 월 전력량 = `1회 소비전력량(Wh) × 월 사용 횟수 ÷ 1,000`
+- 2026년 한전 주택용(저압) 표준 요금: 기본요금 910/1,600/7,300원, 전력량요금 120.0/214.6/307.3원/kWh, 기후환경요금 9원/kWh, 연료비조정요금 5원/kWh, 부가가치세 10%, 전력산업기반기금 2.7%(10원 미만 절사)
+- 누진 구간: 기타 200/400kWh, 하계(7~8월) 300/450kWh. `kwh = floor(사용량)`
+- 계산: `subtotal = 기본요금 + floor(전력량요금) + 기후환경요금 + 연료비조정요금`, `vat = round(subtotal × 0.1)`, `fund = floor(subtotal × 0.027 / 10) × 10`, `total = floor((subtotal + vat + fund) / 10) × 10`
+- 결과: 추가 월 요금(차이), 1회 평균 추가 요금(`추가 월 요금 ÷ 사용 횟수`), 추가 월 전력량, 1년 환산(기타 10개월 + 하계 2개월), 누진 구간 점프 경고
+- 예시: 평소 300kWh(기타)·건조기 20kg+ 12회 → 57,760원 → 64,200원(+6,440원, 1회 약 537원, 1년 약 78,840원). 380kWh에서 같은 건조기 사용 시 78,370원 → 91,750원(+13,380원, 2→3구간 점프)
+- 입력 검증: 음수·빈 값은 0으로 처리, 사용 횟수는 정수 절사
+- 결과 직후 CTA: 1순위 `https://reborn-catalog.shop/`, 2순위 모두클린(`S00281433EC06160243R`, 60일·제휴 고지)
+
 ## AdSense 신청 체크리스트
 
-- [x] 실제로 동작하는 고유 기능 (계산기 5종, 각각 입력 검증·엣지 케이스 처리)
+- [x] 실제로 동작하는 고유 기능 (계산기 7종, 각각 입력 검증·엣지 케이스 처리)
 - [x] 각 페이지 오리지널 한국어 본문 (한글 글자 수: index 957 / moving 2,053 / curtain 1,806 / loan 1,478 / salary 1,655 / area 1,520 / about 1,052 / privacy 1,104 / contact 588)
 - [x] 필수 정책 페이지: 개인정보처리방침(쿠키·제3자 광고·옵트아웃 안내 포함), 소개(운영자·원칙·제휴 고지), 문의(이메일 `dkfqleldh4@gmail.com`)
 - [x] 사이트 구조: 허브 + 내비게이션 + 푸터 링크, 모바일 반응형(320~1280px 가로 오버플로 0)

@@ -62,6 +62,7 @@
       <a href="appliance-electricity.html">가전 전기요금</a>
       <a href="loan-calc.html">대출 이자</a>
       <a href="salary-calc.html">실수령액</a>
+      <a href="car-tax-calc.html">자동차세</a>
       <a href="area-convert.html">평↔㎡</a>
     </nav>
   </div>
@@ -84,13 +85,14 @@
         <li><a href="appliance-electricity.html">가전 1회·월 전기요금 계산기</a> — 건조기·식기세척기·세탁기의 1회 소비전력량과 사용 횟수로 한전 누진 구간을 반영한 추가 전기요금을 계산합니다.</li>
         <li><a href="loan-calc.html">대출 이자·월 상환액 계산기</a> — 원리금균등·원금균등·만기일시 방식을 비교하고 월별 상환표를 보여 줍니다.</li>
         <li><a href="salary-calc.html">월급 실수령액 간이 계산기</a> — 2027년 4대보험 요율과 소득세를 반영해 예상 실수령액을 계산합니다.</li>
+        <li><a href="car-tax-calc.html">2027 자동차세 연납 계산기</a> — 배기량·차령·전기차 여부로 자동차세 연세액과 1월~9월 연납 공제액, 예상 납부액을 계산합니다.</li>
         <li><a href="area-convert.html">평 ↔ ㎡ 변환기 &amp; 가전 설치 공간 체크</a> — 평과 ㎡를 양방향으로 변환하고 가전 설치 여유 공간을 판정합니다.</li>
       </ul>
 
       <h2>운영 원칙</h2>
       <ol>
         <li><strong>입력값은 서버로 보내지 않습니다.</strong> 계산기는 자바스크립트로 브라우저 안에서만 동작하며, 급여·대출·평수 같은 입력값을 수집하거나 저장하지 않습니다. 이사 체크리스트처럼 저장이 필요한 항목만 브라우저 저장소(localStorage)에 남고, 이 역시 기기 밖으로 나가지 않습니다.</li>
-        <li><strong>근거를 밝힙니다.</strong> 2027년 4대보험 요율, 소득세 과세표준, 평↔㎡ 환산 기준처럼 공식 자료가 있는 값은 각 계산기 설명에 출처를 적어 두고, 월급 실수령액 계산기에서는 <a href="https://www.nhis.or.kr/" target="_blank" rel="noopener">국민건강보험공단</a>·<a href="https://www.4insure.or.kr/" target="_blank" rel="noopener">4대사회보험 정보연계센터</a>·<a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> 공식 홈페이지로 바로 연결해 두었습니다. 기타 출처 문의는 <a href="contact.html">문의</a>로 받습니다.</li>
+        <li><strong>근거를 밝힙니다.</strong> 2027년 4대보험 요율, 2027년 자동차세 표준세율·연납 공제율, 소득세 과세표준, 평↔㎡ 환산 기준처럼 공식 자료가 있는 값은 각 계산기 설명에 출처를 적어 두고, 월급 실수령액 계산기에서는 <a href="https://www.nhis.or.kr/" target="_blank" rel="noopener">국민건강보험공단</a>·<a href="https://www.4insure.or.kr/" target="_blank" rel="noopener">4대사회보험 정보연계센터</a>·<a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> 공식 홈페이지로, 자동차세 연납 계산기에서는 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>·<a href="https://etax.seoul.go.kr" target="_blank" rel="noopener">서울시 이택스</a>로 바로 연결해 두었습니다. 기타 출처 문의는 <a href="contact.html">문의</a>로 받습니다.</li>
         <li><strong>한계를 숨기지 않습니다.</strong> 계산 결과는 입력값을 바탕으로 한 참고용 추정치입니다. 실제 견적, 급여명세서, 금융기관 상환액, 계약서 면적이 항상 우선합니다.</li>
         <li><strong>과장하지 않습니다.</strong> 특정 상품을 1위로 소개하거나 결과를 보장하지 않으며, 광고와 제휴 링크가 있는 영역에는 항상 고지를 붙입니다.</li>
       </ol>

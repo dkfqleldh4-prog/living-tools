@@ -1,33 +1,34 @@
 # 스튜디오노운 생활 계산기 (utility-site)
 
 무료 정적 호스팅(GitHub Pages)에 그대로 올릴 수 있는 **무료 웹 계산기·유틸리티 사이트**입니다.
-Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 7종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·용달이사참잘하는집·모두클린 3종)과 대형가전 카탈로그(reborn-catalog.shop) CTA로 구성했습니다.
+Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 8종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·용달이사참잘하는집·모두클린 3종)과 대형가전 카탈로그(reborn-catalog.shop) CTA로 구성했습니다.
 
 - 브랜드: **STUDIONOUN · 생활 계산기** (스튜디오노운 톤 — 웜 뉴트럴, 에디토리얼, 배너·팝업 없음)
 - 기술: 순수 HTML/CSS/Vanilla JS. 빌드 도구·외부 서버·유료 API·외부 폰트/이미지 0. 계산은 100% 브라우저 안에서 수행
 - 광고 슬롯: 개발용 주석·빈 placeholder 없음 (2026-12-21 제거) — AdSense 등 광고 코드는 게재 승인 후 삽입 예정
 - SEO·GEO(2026-12-21): OG/Twitter 카드, `og-image.png`(1200×630), `favicon.ico`·`favicon.svg`·`apple-touch-icon.png`, `theme-color`, FAQPage·Organization·BreadcrumbList JSON-LD, `llms.txt` 추가. 모든 HTML 주석 제거
-- 기준일: 2026-12-20 (사이트 개설·계산 기준 확인일)
+- 기준일: 2026-12-20 (사이트 개설·계산 기준 확인일) · 2026-12-26 월급 실수령액 2027년 요율 갱신, 자동차세 연납 계산기 추가
 
 ## 파일 구조
 
 ```
 work/utility-site/
-├─ index.html              메인 허브 (검색·카테고리 칩·계산기 카드 7개·FAQ)
+├─ index.html              메인 허브 (검색·카테고리 칩·계산기 카드 8개·FAQ)
 ├─ moving-size.html        이사 평수·짐량·예상 톤수 계산기 + 이사 체크리스트 + 제휴 추천
 ├─ curtain-calc.html       커튼·블라인드 치수·폭수 계산기 (2026-12-21 커튼명장 종료로 제휴 제거, 2026-12-21 후속 전환 카드 추가)
 ├─ appliance-fit.html      신혼·입주 가전 3초 진단기 (TV·냉장고·세탁/건조기 추천 + 재본 카탈로그·모두클린 CTA)
 ├─ appliance-electricity.html 가전 1회·월 전기요금 계산기 (2026 한전 주택용 저압 누진제 + 재본 카탈로그·모두클린 CTA)
 ├─ loan-calc.html          대출 이자·월 상환액 계산기 (3방식 비교 + 월별 상환표)
 ├─ salary-calc.html        월급 실수령액 간이 계산기 (2027년 요율)
+├─ car-tax-calc.html       2027 자동차세 연납 계산기 (지방세법 제127·128·151조, 시행령 제125조 제6항)
 ├─ area-convert.html       평 ↔ ㎡ 변환기 & 가전 설치 공간 체크
 ├─ about.html              소개 (운영 원칙·광고/제휴 고지)
 ├─ privacy.html            개인정보처리방침 (쿠키·광고·로컬 연산·제휴 링크)
 ├─ contact.html            문의 (dkfqleldh4@gmail.com)
 ├─ 404.html                페이지 없음 (noindex)
 ├─ robots.txt              전체 허용 + sitemap
-├─ sitemap.xml             11개 URL (canonical 기준)
-├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 7종·기준 연도 2026)
+├─ sitemap.xml             12개 URL (canonical 기준)
+├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 8종·기준 연도 2026~2027)
 ├─ og-image.png            1200×630 소셜 미리보기 이미지
 ├─ favicon.ico / favicon.svg / apple-touch-icon.png
 ├─ .nojekyll               GitHub Pages Jekyll 처리 생략
@@ -35,9 +36,9 @@ work/utility-site/
 │  ├─ style.css            공통 스타일 (모바일 우선, 390·768·1280 대응)
 │  ├─ app.js               숫자 포맷·체크리스트 localStorage·허브 검색/필터
 │  ├─ calc/                순수 계산 로직 (브라우저 + Node 공용, 의존성 0)
-│  │  ├─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js
+│  │  ├─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js
 │  └─ pages/               페이지 ↔ 계산 로직 연결 (DOM 렌더링·검증 메시지)
-│     └─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js
+│     └─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js
 └─ qa/
    ├─ verify.py            Playwright(Chromium) 자동 검증 스크립트
    ├─ qa-report.json       최근 검증 결과 (ALL PASS)
@@ -171,9 +172,23 @@ work/utility-site/
 - 입력 검증: 음수·빈 값은 0으로 처리, 사용 횟수는 정수 절사
 - 결과 직후 CTA: 1순위 `https://reborn-catalog.shop/`, 2순위 모두클린(`S00281433EC06160243R`, 60일·제휴 고지)
 
-## AdSense 신청 체크리스트
+### 8) 2027 자동차세 연납 계산기 (`assets/calc/car-tax.js`) — 2026-12-26 추가
 
-- [x] 실제로 동작하는 고유 기능 (계산기 7종, 각각 입력 검증·엣지 케이스 처리)
+**법령 기준 (2026-12-26 확인)**: 지방세법 제127조(과세표준과 세율)·제128조(납기와 징수방법)·제151조(지방교육세), 지방세법 시행령 제125조 제6항(이자율 연 5% 고정 — 3% 인하안 없이 5% 유지, 현행 대통령령 제36878호, 시행 2026.12.3.), 지방세기본법 제24조(기한의 특례).
+
+- 차종: 비영업용 승용차 내연기관·하이브리드(배기량 기준) / 전기·수소 승용차(정액 연 100,000원)
+- cc당 세액: 1,000cc 이하 80원 / 1,600cc 이하 140원 / 1,600cc 초과 200원 → `grossBase = cc × 단가`
+- 차령: `age = 2027 − 등록연도 + 1`(1~6월 등록 기준), 1~2년차 0% / 3년차부터 1년마다 5% / 12년차 이상 50%. 경감 후 본세 = `floor((grossBase/2) × (100 − 경감률)/100) × 2`
+- 지방교육세 = `floor(본세 × 30%)`, 연세액 = 본세 + 지방교육세
+- 연납 공제(원 단위 반올림, 10원 미만 절사는 지자체 고지서 기준 안내): 1월 `연세액 × 334/365 × 5%`(약 4.58%) / 3월 `연세액 × 275/365 × 5%`(약 3.77%) / 6월 `제2기분(연세액/2) × 5%`(연 약 2.50%) / 9월 `제2기분 × 92/184 × 5%`(연 약 1.25%)
+- 신청·납부 기간: 2027-01-16(토) ~ 2027-02-01(월) (법정 1/31 일요일 → 2/1 마감, 지자체 최종 공고 확인 안내 병기)
+- 연세액(자동차세 본세) 10만 원 이하(경차·전기차 등)는 6월 제1기분 일괄 부과 대상이라 6월·9월 연납 불가 → 1월·3월만 선택 가능(옵션 비활성화 + 안내 문구 + 비교표 '연납 대상 아님' 표시)
+- 필수 안내: 서울 등록 차량은 1월 위택스 제한 → 서울시 이택스(ETAX)·STAX 앱만 가능, 서울 외는 위택스·스마트위택스, 자동이체 불가(기한 내 직접 납부)
+- 검증: 2,000cc 신차(2026년 등록) 연세액 520,000원(자동차세 400,000 + 지방교육세 120,000) → 1월 공제 23,792원·납부 496,208원 / 같은 차 5년차(2023년 등록, 15% 경감) 442,000원 → 20,223원·421,777원 / 1,600cc 신차 291,200원 → 13,323원·277,877원 / 998cc 경차 103,792원 → 4,749원·99,043원(6·9월 대상 아님) / 전기차 130,000원 → 5,948원·124,052원(6·9월 대상 아님)
+- 입력 검증: 배기량 1~10,000cc 밖·빈 값 → 오류, 등록연도 1990~2027, 신청 월 1·3·6·9 외 → 오류
+- 제휴 CTA 없음(정부 사이트 위택스·이택스 링크만 배치)
+
+- [x] 실제로 동작하는 고유 기능 (계산기 8종, 각각 입력 검증·엣지 케이스 처리)
 - [x] 각 페이지 오리지널 한국어 본문 (한글 글자 수: index 957 / moving 2,053 / curtain 1,806 / loan 1,478 / salary 1,655 / area 1,520 / about 1,052 / privacy 1,104 / contact 588)
 - [x] 필수 정책 페이지: 개인정보처리방침(쿠키·제3자 광고·옵트아웃 안내 포함), 소개(운영자·원칙·제휴 고지), 문의(이메일 `dkfqleldh4@gmail.com`)
 - [x] 사이트 구조: 허브 + 내비게이션 + 푸터 링크, 모바일 반응형(320~1280px 가로 오버플로 0)
@@ -203,7 +218,7 @@ gh api -X POST repos/dkfqleldh4-prog/living-tools/pages \
 
 - 또는 GitHub 웹에서 `living-tools`을 Public으로 만든 뒤 **Settings → Pages → Deploy from a branch → main / (root)** 선택
 - 모든 링크·자산은 상대 경로이므로 `/living-tools/` 하위 경로에서 그대로 동작
-- 배포 후 확인: `/` , `/moving-size.html` , `/curtain-calc.html` , `/loan-calc.html` , `/salary-calc.html` , `/area-convert.html`
+- 배포 후 확인: `/` , `/moving-size.html` , `/curtain-calc.html` , `/loan-calc.html` , `/salary-calc.html` , `/car-tax-calc.html` , `/area-convert.html`
 - 커스텀 도메인을 쓰지 않는 한 `canonical`·`sitemap.xml`·`robots.txt`의 `https://dkfqleldh4-prog.github.io/living-tools/` 주소를 그대로 사용 (다른 도메인으로 바꾸면 `grep -rl "dkfqleldh4-prog.github.io/living-tools" work/utility-site | xargs sed -i`로 일괄 치환)
 - 링크를 바꾸려면 `moving-size.html`의 `.btn` 2곳, `curtain-calc.html`의 `.btn` 1곳의 `href`만 수정
 
@@ -242,6 +257,7 @@ python3 work/utility-site/qa/verify.py
 ## 유지보수 메모
 
 - 2027년 요율 개정 시: `assets/calc/salary.js`의 `RATES`(요율·상하한), `salary-calc.html`의 요율표·설명 문구, `ds=2026` 표기를 함께 갱신
+- 자동차세 제도 변경 시: `assets/calc/car-tax.js`의 `RULES`(cc당 세액·전기차 정액·연 5%·10만 원 기준)와 `PERIODS`(월별 일수·기간), `car-tax-calc.html`의 기간·요율표·본문을 함께 갱신
 - 이사 부피·차량 기준(`assets/calc/moving.js`의 `ITEMS`·`TRUCKS`)을 바꾸면 `moving-size.html`의 체크박스 `check-meta`·안내 표·본문 설명도 같이 수정
 - 커튼·블라인드 여유 기준(`assets/calc/curtain.js`)을 바꾸면 `curtain-calc.html`의 「알아 두세요」 문구도 같이 수정
 - 디비디비딥 캠페인 URL이 바뀌면 `moving-size.html`(3곳)의 `href`와 `qa/verify.py`의 `DBDB` 상수만 교체 후 재검증

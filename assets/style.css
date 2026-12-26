@@ -1037,6 +1037,12 @@ table.data tbody tr:nth-child(even) td {
   background: rgba(239, 232, 218, 0.35);
 }
 
+table.data tbody tr.is-picked td,
+table.data tbody tr.is-picked:nth-child(even) td {
+  background: #f1e4c9;
+  font-weight: 700;
+}
+
 /* ---------- details / accordion ---------- */
 
 details.more {

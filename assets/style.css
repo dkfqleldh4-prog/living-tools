@@ -725,6 +725,56 @@ select.input {
   outline-offset: 2px;
 }
 
+/* tabs (two-way calculator switch) */
+
+.mw-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  margin: 0 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  overflow-x: auto;
+}
+
+.mw-tab {
+  flex: 1 1 0;
+  min-width: 142px;
+  padding: 10px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.mw-tab:hover {
+  color: var(--ink);
+}
+
+.mw-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 2px 8px -2px rgba(30, 27, 22, 0.35);
+}
+
+.mw-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.breakdown li[hidden],
+.result-grid .stat[hidden] {
+  display: none;
+}
+
 /* checkbox list */
 
 .checks {

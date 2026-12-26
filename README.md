@@ -1,25 +1,26 @@
 # 스튜디오노운 생활 계산기 (utility-site)
 
 무료 정적 호스팅(GitHub Pages)에 그대로 올릴 수 있는 **무료 웹 계산기·유틸리티 사이트**입니다.
-Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 8종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·용달이사참잘하는집·모두클린 3종)과 대형가전 카탈로그(reborn-catalog.shop) CTA로 구성했습니다.
+Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 9종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·용달이사참잘하는집·모두클린 3종)과 대형가전 카탈로그(reborn-catalog.shop) CTA로 구성했습니다.
 
 - 브랜드: **STUDIONOUN · 생활 계산기** (스튜디오노운 톤 — 웜 뉴트럴, 에디토리얼, 배너·팝업 없음)
 - 기술: 순수 HTML/CSS/Vanilla JS. 빌드 도구·외부 서버·유료 API·외부 폰트/이미지 0. 계산은 100% 브라우저 안에서 수행
 - 광고 슬롯: 개발용 주석·빈 placeholder 없음 (2026-12-21 제거) — AdSense 등 광고 코드는 게재 승인 후 삽입 예정
 - SEO·GEO(2026-12-21): OG/Twitter 카드, `og-image.png`(1200×630), `favicon.ico`·`favicon.svg`·`apple-touch-icon.png`, `theme-color`, FAQPage·Organization·BreadcrumbList JSON-LD, `llms.txt` 추가. 모든 HTML 주석 제거
-- 기준일: 2026-12-20 (사이트 개설·계산 기준 확인일) · 2026-12-26 월급 실수령액 2027년 요율 갱신, 자동차세 연납 계산기 추가
+- 기준일: 2026-12-20 (사이트 개설·계산 기준 확인일) · 2026-12-26 월급 실수령액 2027년 요율 갱신, 자동차세 연납·최저임금·주휴수당 계산기 추가
 
 ## 파일 구조
 
 ```
 work/utility-site/
-├─ index.html              메인 허브 (검색·카테고리 칩·계산기 카드 8개·FAQ)
+├─ index.html              메인 허브 (검색·카테고리 칩·계산기 카드 9개·FAQ)
 ├─ moving-size.html        이사 평수·짐량·예상 톤수 계산기 + 이사 체크리스트 + 제휴 추천
 ├─ curtain-calc.html       커튼·블라인드 치수·폭수 계산기 (2026-12-21 커튼명장 종료로 제휴 제거, 2026-12-21 후속 전환 카드 추가)
 ├─ appliance-fit.html      신혼·입주 가전 3초 진단기 (TV·냉장고·세탁/건조기 추천 + 재본 카탈로그·모두클린 CTA)
 ├─ appliance-electricity.html 가전 1회·월 전기요금 계산기 (2026 한전 주택용 저압 누진제 + 재본 카탈로그·모두클린 CTA)
 ├─ loan-calc.html          대출 이자·월 상환액 계산기 (3방식 비교 + 월별 상환표)
 ├─ salary-calc.html        월급 실수령액 간이 계산기 (2027년 요율)
+├─ min-wage-calc.html      2027 최저임금·주휴수당 계산기 (시급↔월급 양방향 탭, 주 14h vs 15h 절벽, 수습 90% 감액)
 ├─ car-tax-calc.html       2027 자동차세 연납 계산기 (지방세법 제127·128·151조, 시행령 제125조 제6항)
 ├─ area-convert.html       평 ↔ ㎡ 변환기 & 가전 설치 공간 체크
 ├─ about.html              소개 (운영 원칙·광고/제휴 고지)
@@ -27,8 +28,8 @@ work/utility-site/
 ├─ contact.html            문의 (dkfqleldh4@gmail.com)
 ├─ 404.html                페이지 없음 (noindex)
 ├─ robots.txt              전체 허용 + sitemap
-├─ sitemap.xml             12개 URL (canonical 기준)
-├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 8종·기준 연도 2026~2027)
+├─ sitemap.xml             13개 URL (canonical 기준)
+├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 9종·기준 연도 2026~2027)
 ├─ og-image.png            1200×630 소셜 미리보기 이미지
 ├─ favicon.ico / favicon.svg / apple-touch-icon.png
 ├─ .nojekyll               GitHub Pages Jekyll 처리 생략
@@ -36,9 +37,9 @@ work/utility-site/
 │  ├─ style.css            공통 스타일 (모바일 우선, 390·768·1280 대응)
 │  ├─ app.js               숫자 포맷·체크리스트 localStorage·허브 검색/필터
 │  ├─ calc/                순수 계산 로직 (브라우저 + Node 공용, 의존성 0)
-│  │  ├─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js
+│  │  ├─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js
 │  └─ pages/               페이지 ↔ 계산 로직 연결 (DOM 렌더링·검증 메시지)
-│     └─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js
+│     └─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js
 └─ qa/
    ├─ verify.py            Playwright(Chromium) 자동 검증 스크립트
    ├─ qa-report.json       최근 검증 결과 (ALL PASS)
@@ -85,6 +86,7 @@ work/utility-site/
 | 페이지 | 크몽 상품 ID | 배치 |
 |---|---|---|
 | `salary-calc.html` | `956914`(메인) · `943471`(보조) | 결과 아래 `.kmong-cta` |
+| `min-wage-calc.html` | `956914`(메인) · `943471`(보조) | 결과 아래 `.kmong-cta` |
 | `car-tax-calc.html` · `loan-calc.html` · `appliance-electricity.html` · `curtain-calc.html` | `956914` | 결과 아래 `.kmong-cta` (기존 `.promo` 앞) |
 | `moving-size.html` · `area-convert.html` | `940888` | 결과 아래 `.kmong-cta` |
 | `appliance-fit.html` | `940888` | 기존 `reborn-catalog.shop` 1순위 CTA 유지, `.promo` 안 `.kmong-mini` 보조 링크 |
@@ -204,7 +206,29 @@ work/utility-site/
 - 입력 검증: 배기량 1~10,000cc 밖·빈 값 → 오류, 등록연도 1990~2027, 신청 월 1·3·6·9 외 → 오류
 - 제휴 CTA 없음(정부 사이트 위택스·이택스 링크만 배치)
 
-- [x] 실제로 동작하는 고유 기능 (계산기 8종, 각각 입력 검증·엣지 케이스 처리)
+### 9) 2027 최저임금·주휴수당 계산기 (`assets/calc/min-wage.js`) — 2026-12-26 추가
+
+**법령·고시 기준 (2026-12-26 확인)**: 고용노동부 고시 제2026-60호(2027년 최저임금 시간급 10,700원), 2026년 최저임금 시간급 10,320원, 근로기준법 제55조·근로기준법 시행령 제30조(주휴일·주휴수당), 최저임금법 제4조·제5조·제28조와 같은 법 시행령 제3조(수습 감액 90%).
+
+- 기준 연도 전환: 2027년(10,700원, 기본) / 2026년(10,320원). 연도 변경 시 시급이 기존 연도 최저시급과 같으면 새 연도 최저시급으로 자동 교체
+- **탭 A (시급 → 주휴수당·월급)**: 시급·주 근로일수(기본 5)·1일 근로시간(기본 8) 또는 주 소정근로시간 직접 입력(선택, 입력 시 일수·시간 무시), 수습 90% 감액 체크(시급 × 0.9 반올림)
+  - `주휴시간 = 주 소정근로시간 ≥ 15시간이면 min(주 근로시간, 40) ÷ 40 × 8, 15시간 미만이면 0`
+  - `주휴수당 = 주휴시간 × 적용 시급`, `주급 = 주 소정근로 임금 + 주휴수당`, `월 환산 = floor(주급 × 365 ÷ 7 ÷ 12)`
+  - 주 40시간일 때 `월 209시간 기준 = 209 × 적용 시급` 병기(2027년 2,236,300원), 주 40시간이 아니면 숨김
+  - 수습 감액 체크 시 적용 시급 = `round(시급 × 0.9)` (2027년 9,630원, 월 209시간 2,012,670원) — ① 1년 이상 계약 ② 수습 시작일부터 3개월 이내 ③ 단순노무 직종 제외 3조건 동시 충족 시에만 안내 문구와 함께 적용
+  - 시급이 최저임금(수습 체크 시 90% 기준) 미만이면 '최저임금 미달' 배지 + 고용노동부 고객상담센터 1350 안내
+- **탭 B (월급 → 시간급 환산)**: 기본급(기본 2,200,000원) + 매월 고정 수당(기본 0원) → `÷ 월 적용기준 시간(기본 209시간, 1~400 편집 가능)` → `환산 시간급 = floor(월 임금 ÷ 시간)`
+  - `meets = 월 임금 ≥ 최저시급 × 월 적용기준 시간`, `월 차액 = 최저임금 기준 월급 − 월 임금` (미달 시 부족액, 충족 시 +잉여액)
+  - 미달 시 '최저임금 미달' 배지 + 부족 시급·월 차액 + 1350 안내
+- **주 14시간 vs 15시간 절벽 비교표**: 기준 연도 최저시급으로 14시간(주휴 없음) / 15시간(주휴 3시간분) / 차이를 동적 계산
+  - 2027년: 14h 주휴 0·주급 149,800·월 650,916원 / 15h 주휴 32,100·주급 192,600·월 836,892원 / 차이 월 +185,976원
+  - 2026년: 14h 월 627,800원 / 15h 월 807,171원 / 차이 월 +179,371원
+- **검증값 (2027)**: 주 40h → 주휴 85,600원·주급 513,600원·월 환산 2,231,714원·월 209h 2,236,300원 / 주 14h → 주휴 0원·월 650,916원 / 주 15h → 주휴 32,100원·월 836,892원 / 월급 2,200,000원 → 시간급 10,526원 미달·월 차액 36,300원(시급 174원 부족) / 월급 2,236,300원 → 10,700원 충족
+- 입력 검증: 시급 1초과~1,000,000원, 주 근로일수 1~7, 1일 근로시간 0.5~24시간, 주 소정근로시간 0초과~168시간, 월 임금 1원 이상, 월 적용기준 시간 0초과~400시간 → 오류 메시지
+- 전환 고리: 결과 아래 크몽 셀프마케팅 10% 링크(`956914` 가계부·`943471` 1인사업자 장부) → `.promo`에 `salary-calc.html` 내부 링크(버튼 문구 `2027 4대보험 뺀 실수령액 바로 계산하기 →`)
+- 면책: 연장·야간·휴일 가산수당, 비과세 수당, 상여금, 일용직 원천징수 미반영·참고용 추정치 문구를 결과 패널과 callout에 명시
+
+- [x] 실제로 동작하는 고유 기능 (계산기 9종, 각각 입력 검증·엣지 케이스 처리)
 - [x] 각 페이지 오리지널 한국어 본문 (한글 글자 수: index 957 / moving 2,053 / curtain 1,806 / loan 1,478 / salary 1,655 / area 1,520 / about 1,052 / privacy 1,104 / contact 588)
 - [x] 필수 정책 페이지: 개인정보처리방침(쿠키·제3자 광고·옵트아웃 안내 포함), 소개(운영자·원칙·제휴 고지), 문의(이메일 `dkfqleldh4@gmail.com`)
 - [x] 사이트 구조: 허브 + 내비게이션 + 푸터 링크, 모바일 반응형(320~1280px 가로 오버플로 0)
@@ -234,7 +258,7 @@ gh api -X POST repos/dkfqleldh4-prog/living-tools/pages \
 
 - 또는 GitHub 웹에서 `living-tools`을 Public으로 만든 뒤 **Settings → Pages → Deploy from a branch → main / (root)** 선택
 - 모든 링크·자산은 상대 경로이므로 `/living-tools/` 하위 경로에서 그대로 동작
-- 배포 후 확인: `/` , `/moving-size.html` , `/curtain-calc.html` , `/loan-calc.html` , `/salary-calc.html` , `/car-tax-calc.html` , `/area-convert.html`
+- 배포 후 확인: `/` , `/moving-size.html` , `/curtain-calc.html` , `/loan-calc.html` , `/salary-calc.html` , `/car-tax-calc.html` , `/min-wage-calc.html` , `/area-convert.html`
 - 커스텀 도메인을 쓰지 않는 한 `canonical`·`sitemap.xml`·`robots.txt`의 `https://dkfqleldh4-prog.github.io/living-tools/` 주소를 그대로 사용 (다른 도메인으로 바꾸면 `grep -rl "dkfqleldh4-prog.github.io/living-tools" work/utility-site | xargs sed -i`로 일괄 치환)
 - 링크를 바꾸려면 `moving-size.html`의 `.btn` 2곳, `curtain-calc.html`의 `.btn` 1곳의 `href`만 수정
 
@@ -274,6 +298,7 @@ python3 work/utility-site/qa/verify.py
 
 - 2027년 요율 개정 시: `assets/calc/salary.js`의 `RATES`(요율·상하한), `salary-calc.html`의 요율표·설명 문구, `ds=2026` 표기를 함께 갱신
 - 자동차세 제도 변경 시: `assets/calc/car-tax.js`의 `RULES`(cc당 세액·전기차 정액·연 5%·10만 원 기준)와 `PERIODS`(월별 일수·기간), `car-tax-calc.html`의 기간·요율표·본문을 함께 갱신
+- 최저임금 고시가 바뀔 때(매년 8월경): `assets/calc/min-wage.js`의 `RULES.hourlyWage`(연도별 시급)와 `RULES.years`, `min-wage-calc.html`의 연도 라디오 라벨·본문 비교표·FAQ·JSON-LD·llms.txt를 함께 갱신(주휴시간·수습 90%·209시간은 자동 반영)
 - 이사 부피·차량 기준(`assets/calc/moving.js`의 `ITEMS`·`TRUCKS`)을 바꾸면 `moving-size.html`의 체크박스 `check-meta`·안내 표·본문 설명도 같이 수정
 - 커튼·블라인드 여유 기준(`assets/calc/curtain.js`)을 바꾸면 `curtain-calc.html`의 「알아 두세요」 문구도 같이 수정
 - 디비디비딥 캠페인 URL이 바뀌면 `moving-size.html`(3곳)의 `href`와 `qa/verify.py`의 `DBDB` 상수만 교체 후 재검증

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
+<script>if(/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add("is-embed");</script>
 <title>2027 최저임금·주휴수당 계산기 (시급 10,700원 · 월 2,236,300원) | 스튜디오노운</title>
 <meta name="description" content="2027년 최저임금 시급 10,700원 기준으로 주휴수당과 월급을 계산하고, 월급을 시간급으로 환산해 최저임금 충족·미달과 월 차액을 바로 확인하세요. 주 14시간 vs 15시간 주휴수당 절벽, 수습 90% 감액 3조건, 고용노동부 1350 상담 안내까지 정리했습니다.">
 <meta name="robots" content="index,follow">
@@ -327,7 +328,7 @@
       </section>
     </div>
 
-    <section class="panel" style="margin-top:18px" aria-labelledby="mw-cliff-title">
+    <section class="panel embed-extra" style="margin-top:18px" aria-labelledby="mw-cliff-title">
       <p class="panel-title" id="mw-cliff-title">주 14시간 vs 주 15시간 절벽 비교 <span id="mw-cliff-year" style="margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600">2027년 최저시급 기준</span></p>
       <div class="table-scroll" style="margin-top:0">
         <table class="data">
@@ -340,7 +341,7 @@
       <p id="mw-cliff-note" style="margin-top:10px;font-size:13px;color:var(--muted)"></p>
     </section>
 
-    <section class="panel" style="margin-top:18px" aria-labelledby="mw-prob-title">
+    <section class="panel embed-extra" style="margin-top:18px" aria-labelledby="mw-prob-title">
       <p class="panel-title" id="mw-prob-title">수습 90% 감액 안내 <span style="margin-left:auto;text-transform:none;letter-spacing:0;font-weight:600">3조건 모두 충족 시에만</span></p>
       <p style="color:var(--ink-2);font-size:14.5px">최저임금법 제5조와 같은 법 시행령 제3조에 따라 다음 세 가지를 <strong>모두</strong> 충족할 때만 최저임금의 90%를 지급할 수 있습니다.</p>
       <ul style="margin-top:8px;padding-left:18px;color:var(--ink-2);font-size:14.5px">
@@ -455,6 +456,22 @@
       </div>
     </article>
   </div>
+  <div class="wrap wrap-narrow">
+    <details class="embed-box" id="blog-embed">
+      <summary>내 블로그에 이 계산기 넣기 <span class="embed-box-tag">무료</span></summary>
+      <div class="embed-box-body">
+        <p class="embed-box-desc">티스토리(HTML 모드)·워드프레스(사용자 정의 HTML 블록)에 그대로 붙여 넣을 수 있습니다. 무료이며, 세율·요율이 바뀌면 자동 반영됩니다.</p>
+        <textarea class="embed-code" id="embed-code" readonly rows="6" aria-label="블로그 임베드 코드">&lt;iframe src="https://dkfqleldh4-prog.github.io/living-tools/min-wage-calc.html?embed=1" title="2027 최저임금·주휴수당 계산기" width="100%" height="1850" style="border:1px solid #e5dfd5;border-radius:12px;max-width:100%;" loading="lazy"&gt;&lt;/iframe&gt;
+&lt;p style="font-size:12px;color:#6b645c;margin:6px 0 0;"&gt;계산기 제공: &lt;a href="https://dkfqleldh4-prog.github.io/living-tools/min-wage-calc.html" target="_blank" rel="noopener"&gt;스튜디오노운 생활 계산기&lt;/a&gt;&lt;/p&gt;</textarea>
+        <div class="embed-box-actions">
+          <button type="button" class="embed-copy-btn" data-copy-target="embed-code">코드 복사</button>
+          <a href="blog-embed.html">블로그에 넣는 방법 자세히 보기</a>
+        </div>
+      </div>
+    </details>
+  </div>
+
+  <p class="embed-source">기준일 2026-12-26 · 참고용 계산 결과입니다 · <a href="https://dkfqleldh4-prog.github.io/living-tools/min-wage-calc.html" target="_blank" rel="noopener">스튜디오노운 생활 계산기</a></p>
 </main>
 
 <footer class="site-foot">
@@ -466,6 +483,7 @@
         <li><a href="about.html">소개</a></li>
         <li><a href="privacy.html">개인정보처리방침</a></li>
         <li><a href="contact.html">문의</a></li>
+        <li><a href="blog-embed.html">블로그에 넣기</a></li>
       </ul>
     </div>
     <p class="disclosure" id="disclosure">제휴·광고 고지: 본 사이트 일부 페이지에는 제휴 마케팅 링크가 포함되어 있으며, 운영자는 (주)마케팅이즈로부터 경제적 대가(수수료)를 받을 수 있습니다. 이용자에게 추가 비용은 없습니다. 모든 계산 결과는 참고용 추정치이며 법률·재무·의료 자문이 아닙니다.</p>

@@ -7,7 +7,8 @@ Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라�
 - 기술: 순수 HTML/CSS/Vanilla JS. 빌드 도구·외부 서버·유료 API·외부 폰트/이미지 0. 계산은 100% 브라우저 안에서 수행
 - 광고 슬롯: 개발용 주석·빈 placeholder 없음 (2026-12-21 제거) — AdSense 등 광고 코드는 게재 승인 후 삽입 예정
 - SEO·GEO(2026-12-21): OG/Twitter 카드, `og-image.png`(1200×630), `favicon.ico`·`favicon.svg`·`apple-touch-icon.png`, `theme-color`, FAQPage·Organization·BreadcrumbList JSON-LD, `llms.txt` 추가. 모든 HTML 주석 제거
-- 기준일: 2026-12-20 (사이트 개설·계산 기준 확인일) · 2026-12-26 월급 실수령액 2027년 요율 갱신, 자동차세 연납·최저임금·주휴수당 계산기 추가 · 2026-12-28 실업급여·퇴직금 계산기, 연말정산 카드 소득공제 계산기(누락 영수증 12종 체크리스트 포함) 추가
+- 기준일: 2026-12-20 (사이트 개설·계산 기준 확인일) · 2026-12-26 월급 실수령액 2027년 요율 갱신, 자동차세 연납·최저임금·주휴수당 계산기 추가 · 2026-12-28 실업급여·퇴직금 계산기, 연말정산 카드 소득공제 계산기(누락 영수증 12종 체크리스트 포함) 추가 · 2026-12-28 블로그 임베드 위젯(`?embed=1` 4종 + `blog-embed.html` + 각 페이지 하단 코드 복사 박스) 추가
+- 블로그 임베드: 핵심 계산기 4종(`card-tax-calc`·`unemployment-calc`·`min-wage-calc`·`salary-calc`)에 `?embed=1` 위젯 모드, 각 페이지 하단 “내 블로그에 이 계산기 넣기” 접힘 코드 박스, 안내 페이지 `blog-embed.html`을 제공합니다. 무료·가입 불필요, 출처 링크 앵커는 브랜드명 `스튜디오노운 생활 계산기`만 사용(`target="_blank" rel="noopener"`)
 
 ## 파일 구조
 
@@ -28,10 +29,11 @@ work/utility-site/
 ├─ about.html              소개 (운영 원칙·광고/제휴 고지)
 ├─ privacy.html            개인정보처리방침 (쿠키·광고·로컬 연산·제휴 링크)
 ├─ contact.html            문의 (dkfqleldh4@gmail.com)
+├─ blog-embed.html         블로그에 계산기 넣기 안내 (티스토리·워드프레스 복붙 단계, 4종 iframe 코드 복사 박스, 권장 높이)
 ├─ 404.html                페이지 없음 (noindex)
 ├─ robots.txt              전체 허용 + sitemap
-├─ sitemap.xml             15개 URL (canonical 기준)
-├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 11종·기준 연도 2026~2027)
+├─ sitemap.xml             16개 URL (canonical 기준, blog-embed.html 포함)
+├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 11종·블로그 임베드·기준 연도 2026~2027)
 ├─ og-image.png            1200×630 소셜 미리보기 이미지
 ├─ favicon.ico / favicon.svg / apple-touch-icon.png
 ├─ .nojekyll               GitHub Pages Jekyll 처리 생략
@@ -98,6 +100,17 @@ work/utility-site/
 - 상품: `956914` 2027 가계부 엑셀 - 고정비 구독 자동집계 · `943471` 2027 1인사업자 매출지출 자동 엑셀 장부 기본형 · `940888` 2027 미니멀 달력+먼슬리 플래너 세트 A4 PDF · `959914` SEO-AI 검색 노출 진단 + 랜딩 전환율 리포트
 - 상태: 2026-12-26 `HTTP 200` 및 `<title>` 일치 확인. 크몽 상품 번호가 바뀌면 해당 `href`만 교체
 - 금지어 목록 단어는 새로 추가한 CTA 문구에 0건 (기존 페이지 본문 외 추가 없음)
+
+## 블로그 임베드 위젯 (2026-12-28)
+
+티스토리(HTML 모드)·워드프레스(사용자 정의 HTML 블록) 블로거가 iframe 한 줄로 계산기를 붙여 넣을 수 있게 한 무료 임베드 기능입니다.
+
+- **대상 4종**: `card-tax-calc.html`, `unemployment-calc.html`, `min-wage-calc.html`, `salary-calc.html`
+- **`?embed=1` 모드**: `<head>` 인라인 스크립트가 URL 쿼리(`embed=1`)를 감지해 즉시 `<html class="is-embed">`를 부여(FOUC 방지). 숨김: `.notice-top`(제휴 고지 배너), `.site-head`·`.nav`, `.crumbs`, `.page-head .lead`, `.kmong-cta`, `.promo`, `.wrap-narrow`(긴 해설·FAQ·출처), `.embed-extra`(참고 패널), `.embed-box`, `.site-foot`. 유지: `h1` 1줄, 탭, 입력 폼 + 결과 패널, 하단 `.embed-source` 1줄(`기준일 YYYY-MM-DD · 참고용 계산 결과입니다 · 스튜디오노운 생활 계산기` 링크).
+- **출처 링크**: 앵커 텍스트는 브랜드명 `스튜디오노운 생활 계산기`만 사용, `target="_blank" rel="noopener"` (Google 링크 스팸 정책상 키워드 도배 금지·`rel="sponsored"` 불필요 — 무료 편집 임베드)
+- **코드 복사 박스**: 각 4종 페이지 본문 아래(`<footer>` 위) `<details class="embed-box">` — 티스토리·워드프레스 안내 1줄, 읽기 전용 `<textarea class="embed-code">`, `코드 복사` 버튼(`assets/app.js` `initEmbedCopy` — `navigator.clipboard.writeText` + `select()`/`execCommand` 폴백, 2초 “복사됨” 피드백), `blog-embed.html` 상세 사용법 링크. 일반 접속에서만 노출
+- **`blog-embed.html`**: 이용 조건, 티스토리·워드프레스·HTML 미지원(네이버 등) 블로그 안내, 4종 카드(미리보기 `?embed=1` 링크·권장 높이·복사 박스). 권장 높이(본문 폭 약 680px 기준): card-tax `2650`, unemployment `2020`, min-wage `1850`, salary `1420` (360~390px 모바일에서는 iframe 내부 세로 스크롤, 가로 넘침 0)
+- **링크**: 모든 HTML 푸터(`.foot-links`)에 `블로그에 넣기` 링크 1개 추가, `sitemap.xml` 16 URL, `llms.txt`·`README.md` 반영. 상단 nav는 변경하지 않음
 
 ## 계산식 근거
 

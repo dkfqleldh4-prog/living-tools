@@ -110,6 +110,41 @@
     });
   }
 
+  /* ---------- 블로그 임베드 코드 복사 버튼 ---------- */
+  function initEmbedCopy() {
+    var buttons = document.querySelectorAll(".embed-copy-btn");
+    Array.prototype.forEach.call(buttons, function (btn) {
+      var label = btn.textContent;
+      var resetTimer = null;
+      btn.addEventListener("click", function () {
+        var target = document.getElementById(btn.getAttribute("data-copy-target"));
+        if (!target) return;
+        var text = target.value !== undefined ? target.value : target.textContent;
+        function done() {
+          btn.textContent = "복사됨";
+          btn.classList.add("is-copied");
+          if (resetTimer) clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            btn.textContent = label;
+            btn.classList.remove("is-copied");
+          }, 2000);
+        }
+        function fallback() {
+          target.focus();
+          if (target.select) target.select();
+          try {
+            if (document.execCommand("copy")) done();
+          } catch (e) {}
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+      });
+    });
+  }
+
   /* ---------- 입력값 실시간 갱신 도우미 ---------- */
   SN.bind = function (el, events, handler) {
     events.forEach(function (ev) {
@@ -120,5 +155,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     initChecklists();
     initHub();
+    initEmbedCopy();
   });
 })();

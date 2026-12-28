@@ -1543,3 +1543,80 @@ details.more .more-body {
     transition: none !important;
   }
 }
+
+/* ---------- 연말정산 카드 소득공제 계산기 (card-tax-calc.html) ---------- */
+
+/* 모바일에서는 계산 결과를 입력 폼보다 먼저 보여 준다 */
+@media (max-width: 899px) {
+  .tool.ct-tool {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tool.ct-tool .result-panel {
+    order: -1;
+  }
+}
+
+.tool.ct-tool[hidden] {
+  display: none;
+}
+
+.ct-check-item {
+  align-items: flex-start;
+}
+
+.ct-check-item input {
+  margin-top: 3px;
+}
+
+.ct-check-body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ct-check-desc {
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.ct-check-item .check-meta {
+  flex: 0 0 auto;
+  text-align: right;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.ct-checks {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .ct-checks {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .ct-check-item {
+    flex-wrap: wrap;
+  }
+
+  .ct-check-item .check-meta {
+    width: 100%;
+    margin-left: 0;
+    padding-left: 30px;
+    text-align: left;
+    white-space: normal;
+  }
+}
+
+.mw-tab.ct-tab {
+  white-space: normal;
+}

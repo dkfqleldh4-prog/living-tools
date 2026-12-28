@@ -1,19 +1,19 @@
 # 스튜디오노운 생활 계산기 (utility-site)
 
 무료 정적 호스팅(GitHub Pages)에 그대로 올릴 수 있는 **무료 웹 계산기·유틸리티 사이트**입니다.
-Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 10종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·용달이사참잘하는집·모두클린 3종)과 대형가전 카탈로그(reborn-catalog.shop) CTA로 구성했습니다.
+Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 11종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·용달이사참잘하는집·모두클린 3종)과 대형가전 카탈로그(reborn-catalog.shop) CTA로 구성했습니다.
 
 - 브랜드: **STUDIONOUN · 생활 계산기** (스튜디오노운 톤 — 웜 뉴트럴, 에디토리얼, 배너·팝업 없음)
 - 기술: 순수 HTML/CSS/Vanilla JS. 빌드 도구·외부 서버·유료 API·외부 폰트/이미지 0. 계산은 100% 브라우저 안에서 수행
 - 광고 슬롯: 개발용 주석·빈 placeholder 없음 (2026-12-21 제거) — AdSense 등 광고 코드는 게재 승인 후 삽입 예정
 - SEO·GEO(2026-12-21): OG/Twitter 카드, `og-image.png`(1200×630), `favicon.ico`·`favicon.svg`·`apple-touch-icon.png`, `theme-color`, FAQPage·Organization·BreadcrumbList JSON-LD, `llms.txt` 추가. 모든 HTML 주석 제거
-- 기준일: 2026-12-20 (사이트 개설·계산 기준 확인일) · 2026-12-26 월급 실수령액 2027년 요율 갱신, 자동차세 연납·최저임금·주휴수당 계산기 추가 · 2026-12-28 실업급여·퇴직금 계산기 추가
+- 기준일: 2026-12-20 (사이트 개설·계산 기준 확인일) · 2026-12-26 월급 실수령액 2027년 요율 갱신, 자동차세 연납·최저임금·주휴수당 계산기 추가 · 2026-12-28 실업급여·퇴직금 계산기, 연말정산 카드 소득공제 계산기(누락 영수증 12종 체크리스트 포함) 추가
 
 ## 파일 구조
 
 ```
 work/utility-site/
-├─ index.html              메인 허브 (검색·카테고리 칩·계산기 카드 9개·FAQ)
+├─ index.html              메인 허브 (검색·카테고리 칩·계산기 카드 11개·FAQ)
 ├─ moving-size.html        이사 평수·짐량·예상 톤수 계산기 + 이사 체크리스트 + 제휴 추천
 ├─ curtain-calc.html       커튼·블라인드 치수·폭수 계산기 (2026-12-21 커튼명장 종료로 제휴 제거, 2026-12-21 후속 전환 카드 추가)
 ├─ appliance-fit.html      신혼·입주 가전 3초 진단기 (TV·냉장고·세탁/건조기 추천 + 재본 카탈로그·모두클린 CTA)
@@ -22,6 +22,7 @@ work/utility-site/
 ├─ salary-calc.html        월급 실수령액 간이 계산기 (2027년 요율)
 ├─ min-wage-calc.html      2027 최저임금·주휴수당 계산기 (시급↔월급 양방향 탭, 주 14h vs 15h 절벽, 수습 90% 감액)
 ├─ unemployment-calc.html  2027 실업급여·퇴직금 계산기 (실업급여 탭: 2027/2026·나이·피보험기간·상한/하한·입법예고 토글, 퇴직금 탭: 입사·퇴직일 자동 재직일수)
+├─ card-tax-calc.html      2027 연말정산 카드 소득공제 계산기 (2026/2027년 귀속 전환·25% 문턱·추가공제 한도 + 누락 영수증 12종 체크리스트 localStorage)
 ├─ car-tax-calc.html       2027 자동차세 연납 계산기 (지방세법 제127·128·151조, 시행령 제125조 제6항)
 ├─ area-convert.html       평 ↔ ㎡ 변환기 & 가전 설치 공간 체크
 ├─ about.html              소개 (운영 원칙·광고/제휴 고지)
@@ -29,8 +30,8 @@ work/utility-site/
 ├─ contact.html            문의 (dkfqleldh4@gmail.com)
 ├─ 404.html                페이지 없음 (noindex)
 ├─ robots.txt              전체 허용 + sitemap
-├─ sitemap.xml             14개 URL (canonical 기준)
-├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 10종·기준 연도 2026~2027)
+├─ sitemap.xml             15개 URL (canonical 기준)
+├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 11종·기준 연도 2026~2027)
 ├─ og-image.png            1200×630 소셜 미리보기 이미지
 ├─ favicon.ico / favicon.svg / apple-touch-icon.png
 ├─ .nojekyll               GitHub Pages Jekyll 처리 생략
@@ -38,9 +39,9 @@ work/utility-site/
 │  ├─ style.css            공통 스타일 (모바일 우선, 390·768·1280 대응)
 │  ├─ app.js               숫자 포맷·체크리스트 localStorage·허브 검색/필터
 │  ├─ calc/                순수 계산 로직 (브라우저 + Node 공용, 의존성 0)
-│  │  ├─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js  unemployment.js
+│  │  ├─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js  unemployment.js  card-tax.js
 │  └─ pages/               페이지 ↔ 계산 로직 연결 (DOM 렌더링·검증 메시지)
-│     └─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js  unemployment.js
+│     └─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js  unemployment.js  card-tax.js
 └─ qa/
    ├─ verify.py            Playwright(Chromium) 자동 검증 스크립트
    ├─ qa-report.json       최근 검증 결과 (ALL PASS)
@@ -88,6 +89,7 @@ work/utility-site/
 |---|---|---|
 | `salary-calc.html` | `956914`(메인) · `943471`(보조) | 결과 아래 `.kmong-cta` |
 | `min-wage-calc.html` | `956914`(메인) · `943471`(보조) | 결과 아래 `.kmong-cta` |
+| `card-tax-calc.html` | `956914`(메인) · `943471`(보조) | 결과 아래 `.kmong-cta` |
 | `car-tax-calc.html` · `loan-calc.html` · `appliance-electricity.html` · `curtain-calc.html` | `956914` | 결과 아래 `.kmong-cta` (기존 `.promo` 앞) |
 | `moving-size.html` · `area-convert.html` | `940888` | 결과 아래 `.kmong-cta` |
 | `appliance-fit.html` | `940888` | 기존 `reborn-catalog.shop` 1순위 CTA 유지, `.promo` 안 `.kmong-mini` 보조 링크 |
@@ -229,7 +231,7 @@ work/utility-site/
 - 전환 고리: 결과 아래 크몽 셀프마케팅 10% 링크(`956914` 가계부·`943471` 1인사업자 장부) → `.promo`에 `salary-calc.html` 내부 링크(버튼 문구 `2027 4대보험 뺀 실수령액 바로 계산하기 →`)
 - 면책: 연장·야간·휴일 가산수당, 비과세 수당, 상여금, 일용직 원천징수 미반영·참고용 추정치 문구를 결과 패널과 callout에 명시
 
-- [x] 실제로 동작하는 고유 기능 (계산기 10종, 각각 입력 검증·엣지 케이스 처리)
+- [x] 실제로 동작하는 고유 기능 (계산기 11종, 각각 입력 검증·엣지 케이스 처리)
 - [x] 각 페이지 오리지널 한국어 본문 (한글 글자 수: index 957 / moving 2,053 / curtain 1,806 / loan 1,478 / salary 1,655 / area 1,520 / about 1,052 / privacy 1,104 / contact 588)
 - [x] 필수 정책 페이지: 개인정보처리방침(쿠키·제3자 광고·옵트아웃 안내 포함), 소개(운영자·원칙·제휴 고지), 문의(이메일 `dkfqleldh4@gmail.com`)
 - [x] 사이트 구조: 허브 + 내비게이션 + 푸터 링크, 모바일 반응형(320~1280px 가로 오버플로 0)
@@ -240,6 +242,22 @@ work/utility-site/
 - [ ] (사용자) 애드센스 `ads.txt` 발급 시 사이트 루트에 추가 (게시자 ID 확인 후)
 - [ ] (사용자) 승인 후 광고 코드 삽입(또는 `<head>` 공통 스크립트 추가)
 - [ ] (사용자) Search Console·네이버 서치어드바이저에 sitemap 제출 (선택, 선택 시 배포 URL 기준)
+
+### 10) 연말정산 카드 소득공제 계산기 (`assets/calc/card-tax.js`) — 2026-12-28 추가
+
+**법령 기준 (2026-12-28 확인)**: 조세특례제한법 제126조의2(신용카드 등 사용금액에 대한 소득공제) — 법률 제22152호(2026-12-22 공포, 2027-01-01 시행) 반영. 2026년 귀속(2026년 사용분)은 종전 규정, 2027년 귀속(2027-01-01 사용분부터)은 개정 규정 적용(부칙 경과조치).
+
+- **최저사용금액(문턱)** = 총급여 × 25% (제1항). 총 사용액이 문턱을 넘지 못하면 공제 0원
+- **공제율**: 2026년 = 신용 15% / 체크·현금 30% / 전통시장 40% / 대중교통 40% / 문화체육 30%(총급여 7,000만 원 이하만, 초과 시 결제수단 일반율로 합산) · 2027년 = 신용 15% / 체크·현금 30% / 전통시장 40% / 문화체육 30%(소득 제한 없음) / 대중교통 40% 삭제(신용 15%·체크 30%로 합산)
+- **문턱 차감(제2항 제6호)**: ⑴ 문턱 ≤ 신용카드사용분 → 문턱 × 15%, ⑵ 신용카드사용분 < 문턱 ≤ 신용카드사용분 + 직불카드등사용분 + 문화체육사용분 → 신용 × 15% + (문턱 − 신용) × 30%, ⑶ 그보다 큼 → 신용 × 15% + (직불+문화체육) × 30% + (나머지 문턱) × 40%
+- **기본공제 한도(제10항)**: ≤7,000만 원 300/350/400만 원, >7,000만 원 250/275/300만 원 (자녀 0/1/2명 이상)
+- **추가공제(제11항)**: 기본한도 초과분과 `min(추가대상 금액, 추가한도)` 중 작은 금액을 추가. 2026년 추가대상 = 전통시장 + 대중교통 (+문화체육, 7,000만 원 이하), 한도 300만/200만 원 · 2027년 추가대상 = 전통시장 + 문화체육, 한도 200만/100만 원
+- **검증(기본 예시)**: 총급여 5,000만·신용 1,250만·체크/현금 750만·전통시장 300만·대중교통 200만·문화체육 100만·자녀 0명·2026년 귀속 → 합계 2,600만, ①~⑤ 642.5만 − ⑥ 문턱 차감 187.5만 = 455만(기본 300만 + 추가 155만) / 같은 지출 2027년 귀속(대중교통 신용 결제) → 405만(50만 감소)
+- **탭 2 누락 영수증 12종 체크리스트**: 국세청 2026-12-16 보도자료 기준(월세 개인집주인 이체, 안경·콘택트렌즈 50만, 보청기·의료용구, 장애인 보장구, 취학 전 학원비 300만, 초등 저학년 예체능 학원비, 교복 50만, 산후조리원 200만, 전자기부금 외 기부금, 난임·미숙아 의료비 구분, 전 직장 원천징수영수증, 국민성장펀드 납입증명서). `data-checklist="card-tax"`로 localStorage 자동 저장, 진행률 `0 / 12`, 초기화 버튼. 주민등록번호 등 민감 정보 입력란 없음
+- **핵심 일정**: 2027-01-15 간소화 46종 개통 / 01-15~17 누락 의료비 신고센터(안경·보청기·보장구 제외) / 01-19 일괄제공·부양가족 동의 마감
+- **모바일 배치**: 899px 이하에서 `.tool.ct-tool`을 flex로 바꿔 결과 패널(`order:-1`)이 입력 폼보다 먼저 보임
+- 전환 고리: 결과 아래 크몽 셀프마케팅 10% 링크(956914·943471, `rel="sponsored noopener"`), `.promo`에 `salary-calc.html`·`min-wage-calc.html`·`unemployment-calc.html` 내부 링크. `salary-calc.html`·`unemployment-calc.html`의 `.promo`에 `card-tax-calc.html` 역링크 추가
+
 
 ## GitHub Pages 배포 (외부 저장소 생성/푸시는 하지 않은 상태)
 

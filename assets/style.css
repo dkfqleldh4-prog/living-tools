@@ -1927,3 +1927,263 @@ details.more .more-body {
     padding: 16px;
   }
 }
+
+/* ---------- 월세 세액공제 · 고향사랑기부금 계산기 (rent-tax-calc.html) ---------- */
+
+@media (max-width: 899px) {
+  .tool.rt-tool,
+  .tool.dn-tool {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tool.rt-tool .result-panel,
+  .tool.dn-tool .result-panel {
+    order: -1;
+  }
+}
+
+.tool.rt-tool[hidden],
+.tool.dn-tool[hidden],
+#rt-panel-donation[hidden] {
+  display: none;
+}
+
+.rt-panel-note {
+  margin-left: auto;
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
+}
+
+.field label.rt-toggle {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-bottom: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: #fffdf9;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.field label.rt-toggle:hover {
+  border-color: var(--line);
+}
+
+.field label.rt-toggle input {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.field label.rt-toggle:has(input:checked) {
+  border-color: #c9b49c;
+  background: var(--accent-soft);
+}
+
+.rt-toggle-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.rt-toggle-desc {
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  word-break: keep-all;
+}
+
+.rt-cmp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.rt-cmp-card {
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--card);
+}
+
+.rt-cmp-card.is-2027 {
+  border-color: #c9b49c;
+  background: #fffaf2;
+}
+
+.rt-cmp-card .label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.rt-cmp-tag {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.rt-cmp-card .value {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 4.4vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.rt-cmp-sub {
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.rt-cmp-sub strong {
+  font-weight: 800;
+}
+
+.rt-cmp-meta {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.rt-diff-line {
+  margin-top: 10px;
+}
+
+.rt-diff-badge {
+  font-size: 13px;
+  padding: 5px 12px;
+}
+
+.rt-plain {
+  margin-top: 6px;
+  list-style: none;
+}
+
+.rt-plain li {
+  position: relative;
+  padding-left: 12px;
+  line-height: 1.6;
+}
+
+.rt-plain li + li {
+  margin-top: 3px;
+}
+
+.rt-plain li::before {
+  content: "·";
+  position: absolute;
+  left: 0;
+  font-weight: 800;
+}
+
+.rt-plain b {
+  font-weight: 800;
+}
+
+.rt-stat-sub {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.rt-deadline {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 16px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  border-left: 4px solid var(--danger);
+  background: var(--danger-soft);
+  color: #7a2a1f;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.rt-deadline strong {
+  font-size: 14.5px;
+  color: #6c2117;
+}
+
+.rt-deadline span {
+  font-size: 12.5px;
+}
+
+.rt-table-title {
+  margin-top: 16px;
+  font-weight: 800;
+  font-size: 14px;
+}
+
+.rt-table-note {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.rt-mini-table th,
+.rt-mini-table td {
+  padding: 8px 8px;
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+
+.rt-mini-table tr.is-current td {
+  background: var(--accent-soft);
+  font-weight: 800;
+}
+
+@media (max-width: 420px) {
+  .rt-cmp {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tool.rt-tool > .panel,
+.tool.dn-tool > .panel {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.mw-tab.rt-tab {
+  white-space: normal;
+  word-break: keep-all;
+}
+
+@media (min-width: 900px) {
+  .nav a {
+    padding: 8px 7px;
+    font-size: 14px;
+  }
+}

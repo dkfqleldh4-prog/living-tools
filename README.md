@@ -1,20 +1,20 @@
 # 스튜디오노운 생활 계산기 (utility-site)
 
 무료 정적 호스팅(GitHub Pages)에 그대로 올릴 수 있는 **무료 웹 계산기·유틸리티 사이트**입니다.
-Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 11종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·용달이사참잘하는집·모두클린 3종)과 대형가전 카탈로그(reborn-catalog.shop) CTA로 구성했습니다.
+Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 12종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·용달이사참잘하는집·모두클린 3종)과 대형가전 카탈로그(reborn-catalog.shop) CTA로 구성했습니다.
 
 - 브랜드: **STUDIONOUN · 생활 계산기** (스튜디오노운 톤 — 웜 뉴트럴, 에디토리얼, 배너·팝업 없음)
 - 기술: 순수 HTML/CSS/Vanilla JS. 빌드 도구·외부 서버·유료 API·외부 폰트/이미지 0. 계산은 100% 브라우저 안에서 수행
 - 광고 슬롯: 개발용 주석·빈 placeholder 없음 (2026-12-21 제거) — AdSense 등 광고 코드는 게재 승인 후 삽입 예정
 - SEO·GEO(2026-12-21): OG/Twitter 카드, `og-image.png`(1200×630), `favicon.ico`·`favicon.svg`·`apple-touch-icon.png`, `theme-color`, FAQPage·Organization·BreadcrumbList JSON-LD, `llms.txt` 추가. 모든 HTML 주석 제거
-- 기준일: 2026-12-20 (사이트 개설·계산 기준 확인일) · 2026-12-26 월급 실수령액 2027년 요율 갱신, 자동차세 연납·최저임금·주휴수당 계산기 추가 · 2026-12-28 실업급여·퇴직금 계산기, 연말정산 카드 소득공제 계산기(누락 영수증 12종 체크리스트 포함) 추가 · 2026-12-28 블로그 임베드 위젯(`?embed=1` 4종 + `blog-embed.html` + 각 페이지 하단 코드 복사 박스) 추가
-- 블로그 임베드: 핵심 계산기 4종(`card-tax-calc`·`unemployment-calc`·`min-wage-calc`·`salary-calc`)에 `?embed=1` 위젯 모드, 각 페이지 하단 “내 블로그에 이 계산기 넣기” 접힘 코드 박스, 안내 페이지 `blog-embed.html`을 제공합니다. 무료·가입 불필요, 출처 링크 앵커는 브랜드명 `스튜디오노운 생활 계산기`만 사용(`target="_blank" rel="noopener"`)
+- 기준일: 2026-12-20 (사이트 개설·계산 기준 확인일) · 2026-12-26 월급 실수령액 2027년 요율 갱신, 자동차세 연납·최저임금·주휴수당 계산기 추가 · 2026-12-28 실업급여·퇴직금 계산기, 연말정산 카드 소득공제 계산기(누락 영수증 12종 체크리스트 포함) 추가 · 2026-12-28 블로그 임베드 위젯(`?embed=1` 4종 + `blog-embed.html` + 각 페이지 하단 코드 복사 박스) 추가 · 2026-12-29 월세 세액공제(2026·2027 지급분)·고향사랑기부금 계산기(`rent-tax-calc.html`) 추가, 블로그 임베드 5종으로 확대
+- 블로그 임베드: 핵심 계산기 5종(`card-tax-calc`·`rent-tax-calc`·`unemployment-calc`·`min-wage-calc`·`salary-calc`)에 `?embed=1` 위젯 모드, 각 페이지 하단 “내 블로그에 이 계산기 넣기” 접힘 코드 박스, 안내 페이지 `blog-embed.html`을 제공합니다. 무료·가입 불필요, 출처 링크 앵커는 브랜드명 `스튜디오노운 생활 계산기`만 사용(`target="_blank" rel="noopener"`)
 
 ## 파일 구조
 
 ```
 work/utility-site/
-├─ index.html              메인 허브 (검색·카테고리 칩·계산기 카드 11개·FAQ)
+├─ index.html              메인 허브 (검색·카테고리 칩·계산기 카드 12개·FAQ)
 ├─ moving-size.html        이사 평수·짐량·예상 톤수 계산기 + 이사 체크리스트 + 제휴 추천
 ├─ curtain-calc.html       커튼·블라인드 치수·폭수 계산기 (2026-12-21 커튼명장 종료로 제휴 제거, 2026-12-21 후속 전환 카드 추가)
 ├─ appliance-fit.html      신혼·입주 가전 3초 진단기 (TV·냉장고·세탁/건조기 추천 + 재본 카탈로그·모두클린 CTA)
@@ -24,16 +24,17 @@ work/utility-site/
 ├─ min-wage-calc.html      2027 최저임금·주휴수당 계산기 (시급↔월급 양방향 탭, 주 14h vs 15h 절벽, 수습 90% 감액)
 ├─ unemployment-calc.html  2027 실업급여·퇴직금 계산기 (실업급여 탭: 2027/2026·나이·피보험기간·상한/하한·입법예고 토글, 퇴직금 탭: 입사·퇴직일 자동 재직일수)
 ├─ card-tax-calc.html      2027 연말정산 카드 소득공제 계산기 (2026/2027년 귀속 전환·25% 문턱·추가공제 한도 + 누락 영수증 12종 체크리스트 localStorage)
+├─ rent-tax-calc.html      2026 vs 2027 월세 세액공제(지급분 한도 1,000만/1,400만·17%/15%·지방세 10%·청년 특례·주말부부·현금영수증 비교) + 고향사랑기부금(100%/44%/16.5%·특별재난지역 33%·답례품 30%·실질 부담)
 ├─ car-tax-calc.html       2027 자동차세 연납 계산기 (지방세법 제127·128·151조, 시행령 제125조 제6항)
 ├─ area-convert.html       평 ↔ ㎡ 변환기 & 가전 설치 공간 체크
 ├─ about.html              소개 (운영 원칙·광고/제휴 고지)
 ├─ privacy.html            개인정보처리방침 (쿠키·광고·로컬 연산·제휴 링크)
 ├─ contact.html            문의 (dkfqleldh4@gmail.com)
-├─ blog-embed.html         블로그에 계산기 넣기 안내 (티스토리·워드프레스 복붙 단계, 4종 iframe 코드 복사 박스, 권장 높이)
+├─ blog-embed.html         블로그에 계산기 넣기 안내 (티스토리·워드프레스 복붙 단계, 5종 iframe 코드 복사 박스, 권장 높이)
 ├─ 404.html                페이지 없음 (noindex)
 ├─ robots.txt              전체 허용 + sitemap
-├─ sitemap.xml             16개 URL (canonical 기준, blog-embed.html 포함)
-├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 11종·블로그 임베드·기준 연도 2026~2027)
+├─ sitemap.xml             17개 URL (canonical 기준, blog-embed.html 포함)
+├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 12종·블로그 임베드·기준 연도 2026~2027)
 ├─ og-image.png            1200×630 소셜 미리보기 이미지
 ├─ favicon.ico / favicon.svg / apple-touch-icon.png
 ├─ .nojekyll               GitHub Pages Jekyll 처리 생략
@@ -41,9 +42,9 @@ work/utility-site/
 │  ├─ style.css            공통 스타일 (모바일 우선, 390·768·1280 대응)
 │  ├─ app.js               숫자 포맷·체크리스트 localStorage·허브 검색/필터
 │  ├─ calc/                순수 계산 로직 (브라우저 + Node 공용, 의존성 0)
-│  │  ├─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js  unemployment.js  card-tax.js
+│  │  ├─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js  unemployment.js  card-tax.js  rent-tax.js
 │  └─ pages/               페이지 ↔ 계산 로직 연결 (DOM 렌더링·검증 메시지)
-│     └─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js  unemployment.js  card-tax.js
+│     └─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js  unemployment.js  card-tax.js  rent-tax.js
 └─ qa/
    ├─ verify.py            Playwright(Chromium) 자동 검증 스크립트
    ├─ qa-report.json       최근 검증 결과 (ALL PASS)
@@ -92,6 +93,7 @@ work/utility-site/
 | `salary-calc.html` | `956914`(메인) · `943471`(보조) | 결과 아래 `.kmong-cta` |
 | `min-wage-calc.html` | `956914`(메인) · `943471`(보조) | 결과 아래 `.kmong-cta` |
 | `card-tax-calc.html` | `956914`(메인) · `943471`(보조) | 결과 아래 `.kmong-cta` |
+| `rent-tax-calc.html` | `956914`(메인) · `943471`(보조) | 결과 아래 `.kmong-cta` |
 | `car-tax-calc.html` · `loan-calc.html` · `appliance-electricity.html` · `curtain-calc.html` | `956914` | 결과 아래 `.kmong-cta` (기존 `.promo` 앞) |
 | `moving-size.html` · `area-convert.html` | `940888` | 결과 아래 `.kmong-cta` |
 | `appliance-fit.html` | `940888` | 기존 `reborn-catalog.shop` 1순위 CTA 유지, `.promo` 안 `.kmong-mini` 보조 링크 |
@@ -105,12 +107,12 @@ work/utility-site/
 
 티스토리(HTML 모드)·워드프레스(사용자 정의 HTML 블록) 블로거가 iframe 한 줄로 계산기를 붙여 넣을 수 있게 한 무료 임베드 기능입니다.
 
-- **대상 4종**: `card-tax-calc.html`, `unemployment-calc.html`, `min-wage-calc.html`, `salary-calc.html`
+- **대상 5종**: `card-tax-calc.html`, `rent-tax-calc.html`, `unemployment-calc.html`, `min-wage-calc.html`, `salary-calc.html`
 - **`?embed=1` 모드**: `<head>` 인라인 스크립트가 URL 쿼리(`embed=1`)를 감지해 즉시 `<html class="is-embed">`를 부여(FOUC 방지). 숨김: `.notice-top`(제휴 고지 배너), `.site-head`·`.nav`, `.crumbs`, `.page-head .lead`, `.kmong-cta`, `.promo`, `.wrap-narrow`(긴 해설·FAQ·출처), `.embed-extra`(참고 패널), `.embed-box`, `.site-foot`. 유지: `h1` 1줄, 탭, 입력 폼 + 결과 패널, 하단 `.embed-source` 1줄(`기준일 YYYY-MM-DD · 참고용 계산 결과입니다 · 스튜디오노운 생활 계산기` 링크).
 - **출처 링크**: 앵커 텍스트는 브랜드명 `스튜디오노운 생활 계산기`만 사용, `target="_blank" rel="noopener"` (Google 링크 스팸 정책상 키워드 도배 금지·`rel="sponsored"` 불필요 — 무료 편집 임베드)
-- **코드 복사 박스**: 각 4종 페이지 본문 아래(`<footer>` 위) `<details class="embed-box">` — 티스토리·워드프레스 안내 1줄, 읽기 전용 `<textarea class="embed-code">`, `코드 복사` 버튼(`assets/app.js` `initEmbedCopy` — `navigator.clipboard.writeText` + `select()`/`execCommand` 폴백, 2초 “복사됨” 피드백), `blog-embed.html` 상세 사용법 링크. 일반 접속에서만 노출
-- **`blog-embed.html`**: 이용 조건, 티스토리·워드프레스·HTML 미지원(네이버 등) 블로그 안내, 4종 카드(미리보기 `?embed=1` 링크·권장 높이·복사 박스). 권장 높이(본문 폭 약 680px 기준): card-tax `2650`, unemployment `2020`, min-wage `1850`, salary `1420` (360~390px 모바일에서는 iframe 내부 세로 스크롤, 가로 넘침 0)
-- **링크**: 모든 HTML 푸터(`.foot-links`)에 `블로그에 넣기` 링크 1개 추가, `sitemap.xml` 16 URL, `llms.txt`·`README.md` 반영. 상단 nav는 변경하지 않음
+- **코드 복사 박스**: 각 5종 페이지 본문 아래(`<footer>` 위) `<details class="embed-box">` — 티스토리·워드프레스 안내 1줄, 읽기 전용 `<textarea class="embed-code">`, `코드 복사` 버튼(`assets/app.js` `initEmbedCopy` — `navigator.clipboard.writeText` + `select()`/`execCommand` 폴백, 2초 “복사됨” 피드백), `blog-embed.html` 상세 사용법 링크. 일반 접속에서만 노출
+- **`blog-embed.html`**: 이용 조건, 티스토리·워드프레스·HTML 미지원(네이버 등) 블로그 안내, 5종 카드(미리보기 `?embed=1` 링크·권장 높이·복사 박스). 권장 높이(본문 폭 약 680px 기준): card-tax `2650`, rent-tax `2350`, unemployment `2020`, min-wage `1850`, salary `1420` (360~390px 모바일에서는 iframe 내부 세로 스크롤, 가로 넘침 0)
+- **링크**: 모든 HTML 푸터(`.foot-links`)에 `블로그에 넣기` 링크 1개 추가, `sitemap.xml` 17 URL, `llms.txt`·`README.md` 반영. 상단 nav는 변경하지 않음(2026-12-29 `rent-tax-calc.html` 추가 시 상단 nav에 `월세·고향사랑` 링크 추가)
 
 ## 계산식 근거
 
@@ -244,7 +246,7 @@ work/utility-site/
 - 전환 고리: 결과 아래 크몽 셀프마케팅 10% 링크(`956914` 가계부·`943471` 1인사업자 장부) → `.promo`에 `salary-calc.html` 내부 링크(버튼 문구 `2027 4대보험 뺀 실수령액 바로 계산하기 →`)
 - 면책: 연장·야간·휴일 가산수당, 비과세 수당, 상여금, 일용직 원천징수 미반영·참고용 추정치 문구를 결과 패널과 callout에 명시
 
-- [x] 실제로 동작하는 고유 기능 (계산기 11종, 각각 입력 검증·엣지 케이스 처리)
+- [x] 실제로 동작하는 고유 기능 (계산기 12종, 각각 입력 검증·엣지 케이스 처리)
 - [x] 각 페이지 오리지널 한국어 본문 (한글 글자 수: index 957 / moving 2,053 / curtain 1,806 / loan 1,478 / salary 1,655 / area 1,520 / about 1,052 / privacy 1,104 / contact 588)
 - [x] 필수 정책 페이지: 개인정보처리방침(쿠키·제3자 광고·옵트아웃 안내 포함), 소개(운영자·원칙·제휴 고지), 문의(이메일 `dkfqleldh4@gmail.com`)
 - [x] 사이트 구조: 허브 + 내비게이션 + 푸터 링크, 모바일 반응형(320~1280px 가로 오버플로 0)
@@ -270,6 +272,22 @@ work/utility-site/
 - **핵심 일정**: 2027-01-15 간소화 46종 개통 / 01-15~17 누락 의료비 신고센터(안경·보청기·보장구 제외) / 01-19 일괄제공·부양가족 동의 마감
 - **모바일 배치**: 899px 이하에서 `.tool.ct-tool`을 flex로 바꿔 결과 패널(`order:-1`)이 입력 폼보다 먼저 보임
 - 전환 고리: 결과 아래 크몽 셀프마케팅 10% 링크(956914·943471, `rel="sponsored noopener"`), `.promo`에 `salary-calc.html`·`min-wage-calc.html`·`unemployment-calc.html` 내부 링크. `salary-calc.html`·`unemployment-calc.html`의 `.promo`에 `card-tax-calc.html` 역링크 추가
+
+
+### 11) 월세 세액공제 · 고향사랑기부금 계산기 (`assets/calc/rent-tax.js`) — 2026-12-29 추가
+
+**법령 기준 (2026-12-29 확인)**: 조세특례제한법 제95조의2·시행령 제95조(월세액 세액공제), 제58조 제1항(고향사랑기부금 세액공제), 지방세특례제한법 제167조의2(지방소득세 10%), 법률 제22152호(2026-12-22 공포) 부칙 제51조·제55조, 국세청 2026-12-16 보도자료(`nttSn=1356780`), 한국세무사회 2026-12-24 보도자료.
+
+- **탭 1 — 월세 세액공제 (지급일 기준·부칙 제55조)**: 2026년 지급분(2027.1~2 정산) 연 1,000만 원 한도 / 2027년 지급분(2028.1~2 정산) 연 1,400만 원 한도. 총급여 8,000만 원 이하 대상, 5,500만 원 이하 17% / 5,500만~8,000만 원 15% / 8,000만 원 초과 대상 아님. 소득세 세액공제 = floor(대상 월세 × 공제율), 지방소득세 = floor(소득세 × 10%), 총 절세액 = 소득세 + 지방소득세. 2027~2029년 청년 17% 특례는 참고 토글(기본 OFF, 나이 범위 대통령령 미확정 — 2027년 지급분부터 적용 가정). 맞벌이 주말부부 참고 토글(기본 단독 세대, 부부 합산 한도 안내). 현금영수증 소득공제 간이 비교 = 월세 × 30% × 한계세율(6%·15%·24%, 기본 15%, 지방세 포함 ×1.1), 중복 불가 안내
+- **검증(기본 예시)**: 월세 1,200만 원·총급여 5,000만 원(17%) → 2026 지급분 1,000만 × 17% = 소득세 1,700,000원 + 지방세 170,000원 = **1,870,000원** / 2027 지급분 1,200만 × 17% = 소득세 2,040,000원 + 지방세 204,000원 = **2,244,000원** / 차이 **+374,000원**. 현금영수증 소득공제(15%): 소득공제 3,600,000원 → 절세 540,000원(지방세 포함 594,000원), 세액공제가 1,650,000원 유리
+- **탭 2 — 고향사랑기부금 (2026년 귀속 12/31(목) 23:30 결제 완료분까지)**: 10만 원 이하 국세 floor(g×100/110)·지방세 포함 100% / 10만~20만 원 국세 40%·지방세 포함 44% / 20만 원 초과 국세 15%·지방세 포함 16.5% / 특별재난지역(선포일부터 3개월 이내) 20만 원 초과분 국세 30%·지방세 포함 33%. 답례품 포인트 한도 floor(g×30%, 유효기간 5년). 총 혜택 = 세액공제(지방세 포함) + 답례품 한도, 실질 부담 = 기부액 − 총 혜택. 입력 범위 0~20,000,000원
+- **검증값**: 100,000원 → 공제 100,000 + 답례품 30,000 = 혜택 130,000 (실질 −30,000) / 200,000원 → 공제 144,000 + 답례품 60,000 = 혜택 204,000 (실질 −4,000) / 300,000원 → 공제 160,500 + 답례품 90,000 = 혜택 250,500 (실질 49,500) / 50만 원 → 혜택 343,500 (실질 156,500) / 100만 원 → 혜택 576,000 (실질 424,000) / 300,000원 특별재난지역 → 혜택 267,000 (실질 33,000)
+- **1원 미만 버림 규칙**: 구간별 국세 = floor(금액×100/110 또는 ×40%·×15%·×30%), 구간별 지방세 포함액 = floor(금액×100%·44%·16.5%·33%), 지방소득세 = 지방세 포함액 − 국세
+- **2027.1.1 이후 지방우대권역(부칙 제51조)**: 3권역 등 10만~20만 원 55%, 4권역 등 10만~20만 원 55%·20만 원 초과분 27.5%(지방세 포함) — 권역 명단 시행령 미공개·지방세 10% 연장안(의안 2224184) 본회의 전 미확정으로 참고 표만 제공(계산기 미반영)
+- **주의 문구**: 12/31 기준 무주택 세대주, 3자녀 이상 전용면적 100㎡ 완화, 주말부부 각각 공제(부부 합산 한도), 지자체 월세 지원금 제외, 관리비·보증금·중개보수 제외, 결정세액 한도(초과분 이월 불가), 표준세액공제 13만 원과 중복 가능, 거주 지자체 기부 불가
+- **모바일 배치**: 899px 이하에서 `.tool.rt-tool`·`.tool.dn-tool`을 flex로 바꿔 결과 패널(`order:-1`)이 입력 폼보다 먼저 보임
+- 전환 고리: 결과 아래 크몽 셀프마케팅 10% 링크(956914·943471, `rel="sponsored noopener"`), `.promo`에 `card-tax-calc.html`·`salary-calc.html`·`min-wage-calc.html` 내부 링크. `card-tax-calc.html`·`salary-calc.html`의 `.promo`에 `rent-tax-calc.html` 역링크 추가. `?embed=1` 위젯 모드 + `blog-embed.html` 5번째 카드(권장 높이 `2350`)
+- QA: 단위 테스트 `work/living-tools-qa/qa_unit_rent_tax.py`(JS vs Python 레퍼런스), 로컬 `qa_local_rent_tax.py`, 라이브 `qa_live_rent_tax.py`
 
 
 ## GitHub Pages 배포 (외부 저장소 생성/푸시는 하지 않은 상태)

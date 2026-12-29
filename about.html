@@ -66,6 +66,7 @@
       <a href="unemployment-calc.html">실업급여·퇴직금</a>
       <a href="card-tax-calc.html">연말정산 카드</a>
       <a href="rent-tax-calc.html">월세·고향사랑</a>
+      <a href="youth-savings-calc.html">청년미래적금</a>
       <a href="car-tax-calc.html">자동차세</a>
       <a href="area-convert.html">평↔㎡</a>
     </nav>
@@ -93,6 +94,7 @@
         <li><a href="unemployment-calc.html">2027 실업급여·퇴직금 계산기</a> — 이직일 기준 연도(2027·2026)와 월 평균임금, 1일 소정근로시간으로 실업급여(구직급여) 1일 수령액·소정급여일수·총 예상 수령액을 계산하고, 재직일수·3개월 급여로 법정 퇴직금(세전)을 계산합니다.</li>
         <li><a href="card-tax-calc.html">연말정산 카드 소득공제 계산기</a> — 총급여 25% 최저사용금액(문턱)을 넘는 신용카드·체크카드·현금영수증·전통시장·대중교통·문화체육 사용액의 예상 소득공제액을 2026년 귀속·2027년 귀속으로 비교하고, 간소화에 빠지기 쉬운 누락 영수증 12종 체크리스트를 제공합니다.</li>
         <li><a href="rent-tax-calc.html">월세 세액공제 · 고향사랑기부금 계산기</a> — 2026년 지급분(연 1,000만 원 한도)과 2027년 지급분(연 1,400만 원 한도) 월세 세액공제를 비교하고, 12월 31일(목) 23:30 마감인 고향사랑기부금의 구간별 세액공제(지방세 포함 100%·44%·16.5%)·답례품 30% 한도·실질 부담을 계산합니다.</li>
+        <li><a href="youth-savings-calc.html">2027 청년미래적금 3차 만기 수령액 계산기</a> — 일반형 6%·기존 우대형 12%·3차 우대형 15%·지방 중소기업 25% 정부기여금과 은행 금리 5~8%로 3년 만기 예상 수령액·절세액을 계산하고, 2027-01-08 마감인 25% 소급 신청 D-day와 중도해지 후 재가입 감액률((36 − 기존 가입개월) ÷ 36), 14개 취급기관 금리 공시를 안내합니다.</li>
         <li><a href="car-tax-calc.html">2027 자동차세 연납 계산기</a> — 배기량·차령·전기차 여부로 자동차세 연세액과 1월~9월 연납 공제액, 예상 납부액을 계산합니다.</li>
         <li><a href="area-convert.html">평 ↔ ㎡ 변환기 &amp; 가전 설치 공간 체크</a> — 평과 ㎡를 양방향으로 변환하고 가전 설치 여유 공간을 판정합니다.</li>
       </ul>
@@ -100,7 +102,7 @@
       <h2>운영 원칙</h2>
       <ol>
         <li><strong>입력값은 서버로 보내지 않습니다.</strong> 계산기는 자바스크립트로 브라우저 안에서만 동작하며, 급여·대출·평수 같은 입력값을 수집하거나 저장하지 않습니다. 이사 체크리스트처럼 저장이 필요한 항목만 브라우저 저장소(localStorage)에 남고, 이 역시 기기 밖으로 나가지 않습니다.</li>
-        <li><strong>근거를 밝힙니다.</strong> 2027년 4대보험 요율, 2027년 최저임금 고시와 주휴수당·수습 감액 기준, 2027년 실업급여 상한·하한·소정급여일수와 법정 퇴직금 기준, 2027년 자동차세 표준세율·연납 공제율, 소득세 과세표준, 평↔㎡ 환산 기준처럼 공식 자료가 있는 값은 각 계산기 설명에 출처를 적어 두고, 월급 실수령액 계산기에서는 <a href="https://www.nhis.or.kr/" target="_blank" rel="noopener">국민건강보험공단</a>·<a href="https://www.4insure.or.kr/" target="_blank" rel="noopener">4대사회보험 정보연계센터</a>·<a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> 공식 홈페이지로, 최저임금·주휴수당 계산기에서는 <a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부</a>·<a href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener">최저임금위원회</a>로, 실업급여·퇴직금 계산기에서는 <a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24</a>·<a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부</a>로, 연말정산 카드 소득공제·월세 세액공제·고향사랑기부금 계산기에서는 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a>로, 자동차세 연납 계산기에서는 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>·<a href="https://etax.seoul.go.kr" target="_blank" rel="noopener">서울시 이택스</a>로 바로 연결해 두었습니다. 기타 출처 문의는 <a href="contact.html">문의</a>로 받습니다.</li>
+        <li><strong>근거를 밝힙니다.</strong> 2027년 4대보험 요율, 2027년 최저임금 고시와 주휴수당·수습 감액 기준, 2027년 실업급여 상한·하한·소정급여일수와 법정 퇴직금 기준, 2027년 자동차세 표준세율·연납 공제율, 소득세 과세표준, 평↔㎡ 환산 기준처럼 공식 자료가 있는 값은 각 계산기 설명에 출처를 적어 두고, 월급 실수령액 계산기에서는 <a href="https://www.nhis.or.kr/" target="_blank" rel="noopener">국민건강보험공단</a>·<a href="https://www.4insure.or.kr/" target="_blank" rel="noopener">4대사회보험 정보연계센터</a>·<a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> 공식 홈페이지로, 최저임금·주휴수당 계산기에서는 <a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부</a>·<a href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener">최저임금위원회</a>로, 실업급여·퇴직금 계산기에서는 <a href="https://www.work24.go.kr" target="_blank" rel="noopener">고용24</a>·<a href="https://www.moel.go.kr" target="_blank" rel="noopener">고용노동부</a>로, 연말정산 카드 소득공제·월세 세액공제·고향사랑기부금 계산기에서는 <a href="https://www.hometax.go.kr" target="_blank" rel="noopener">홈택스</a>로, 청년미래적금 계산기에서는 <a href="https://www.fsc.go.kr/edu/cardnews?cnId=3604" target="_blank" rel="noopener">금융위원회</a>·<a href="https://www.kinfa.or.kr" target="_blank" rel="noopener">서민금융진흥원</a>으로, 자동차세 연납 계산기에서는 <a href="https://www.wetax.go.kr" target="_blank" rel="noopener">위택스</a>·<a href="https://etax.seoul.go.kr" target="_blank" rel="noopener">서울시 이택스</a>로 바로 연결해 두었습니다. 기타 출처 문의는 <a href="contact.html">문의</a>로 받습니다.</li>
         <li><strong>한계를 숨기지 않습니다.</strong> 계산 결과는 입력값을 바탕으로 한 참고용 추정치입니다. 실제 견적, 급여명세서, 금융기관 상환액, 계약서 면적이 항상 우선합니다.</li>
         <li><strong>과장하지 않습니다.</strong> 특정 상품을 1위로 소개하거나 결과를 보장하지 않으며, 광고와 제휴 링크가 있는 영역에는 항상 고지를 붙입니다.</li>
       </ol>

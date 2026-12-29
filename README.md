@@ -1,20 +1,20 @@
 # 스튜디오노운 생활 계산기 (utility-site)
 
 무료 정적 호스팅(GitHub Pages)에 그대로 올릴 수 있는 **무료 웹 계산기·유틸리티 사이트**입니다.
-Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 12종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·용달이사참잘하는집·모두클린 3종)과 대형가전 카탈로그(reborn-catalog.shop) CTA로 구성했습니다.
+Google AdSense 심사에 대응할 수 있도록 실제로 동작하는 브라우저 내 계산기 13종 + 각 페이지의 설명 가이드(오리지널 한국어 본문) + 정책 페이지 + 디비디비딥 제휴 추천 영역(모두이사·용달이사참잘하는집·모두클린 3종)과 대형가전 카탈로그(reborn-catalog.shop) CTA로 구성했습니다.
 
 - 브랜드: **STUDIONOUN · 생활 계산기** (스튜디오노운 톤 — 웜 뉴트럴, 에디토리얼, 배너·팝업 없음)
 - 기술: 순수 HTML/CSS/Vanilla JS. 빌드 도구·외부 서버·유료 API·외부 폰트/이미지 0. 계산은 100% 브라우저 안에서 수행
 - 광고 슬롯: 개발용 주석·빈 placeholder 없음 (2026-12-21 제거) — AdSense 등 광고 코드는 게재 승인 후 삽입 예정
 - SEO·GEO(2026-12-21): OG/Twitter 카드, `og-image.png`(1200×630), `favicon.ico`·`favicon.svg`·`apple-touch-icon.png`, `theme-color`, FAQPage·Organization·BreadcrumbList JSON-LD, `llms.txt` 추가. 모든 HTML 주석 제거
-- 기준일: 2026-12-20 (사이트 개설·계산 기준 확인일) · 2026-12-26 월급 실수령액 2027년 요율 갱신, 자동차세 연납·최저임금·주휴수당 계산기 추가 · 2026-12-28 실업급여·퇴직금 계산기, 연말정산 카드 소득공제 계산기(누락 영수증 12종 체크리스트 포함) 추가 · 2026-12-28 블로그 임베드 위젯(`?embed=1` 4종 + `blog-embed.html` + 각 페이지 하단 코드 복사 박스) 추가 · 2026-12-29 월세 세액공제(2026·2027 지급분)·고향사랑기부금 계산기(`rent-tax-calc.html`) 추가, 블로그 임베드 5종으로 확대
-- 블로그 임베드: 핵심 계산기 5종(`card-tax-calc`·`rent-tax-calc`·`unemployment-calc`·`min-wage-calc`·`salary-calc`)에 `?embed=1` 위젯 모드, 각 페이지 하단 “내 블로그에 이 계산기 넣기” 접힘 코드 박스, 안내 페이지 `blog-embed.html`을 제공합니다. 무료·가입 불필요, 출처 링크 앵커는 브랜드명 `스튜디오노운 생활 계산기`만 사용(`target="_blank" rel="noopener"`)
+- 기준일: 2026-12-20 (사이트 개설·계산 기준 확인일) · 2026-12-26 월급 실수령액 2027년 요율 갱신, 자동차세 연납·최저임금·주휴수당 계산기 추가 · 2026-12-28 실업급여·퇴직금 계산기, 연말정산 카드 소득공제 계산기(누락 영수증 12종 체크리스트 포함) 추가 · 2026-12-28 블로그 임베드 위젯(`?embed=1` 4종 + `blog-embed.html` + 각 페이지 하단 코드 복사 박스) 추가 · 2026-12-29 월세 세액공제(2026·2027 지급분)·고향사랑기부금 계산기(`rent-tax-calc.html`) 추가, 블로그 임베드 5종으로 확대 · 2026-12-29 청년미래적금 3차 만기 수령액·소급 신청·재가입 계산기(`youth-savings-calc.html`) 추가, 블로그 임베드 6종·`salary-calc.html` 장기요양 13.90% 국무회의 의결 확정 문구 갱신
+- 블로그 임베드: 핵심 계산기 6종(`card-tax-calc`·`rent-tax-calc`·`youth-savings-calc`·`unemployment-calc`·`min-wage-calc`·`salary-calc`)에 `?embed=1` 위젯 모드, 각 페이지 하단 “내 블로그에 이 계산기 넣기” 접힘 코드 박스, 안내 페이지 `blog-embed.html`을 제공합니다. 무료·가입 불필요, 출처 링크 앵커는 브랜드명 `스튜디오노운 생활 계산기`만 사용(`target="_blank" rel="noopener"`)
 
 ## 파일 구조
 
 ```
 work/utility-site/
-├─ index.html              메인 허브 (검색·카테고리 칩·계산기 카드 12개·FAQ)
+├─ index.html              메인 허브 (검색·카테고리 칩·계산기 카드 13개·FAQ)
 ├─ moving-size.html        이사 평수·짐량·예상 톤수 계산기 + 이사 체크리스트 + 제휴 추천
 ├─ curtain-calc.html       커튼·블라인드 치수·폭수 계산기 (2026-12-21 커튼명장 종료로 제휴 제거, 2026-12-21 후속 전환 카드 추가)
 ├─ appliance-fit.html      신혼·입주 가전 3초 진단기 (TV·냉장고·세탁/건조기 추천 + 재본 카탈로그·모두클린 CTA)
@@ -25,16 +25,17 @@ work/utility-site/
 ├─ unemployment-calc.html  2027 실업급여·퇴직금 계산기 (실업급여 탭: 2027/2026·나이·피보험기간·상한/하한·입법예고 토글, 퇴직금 탭: 입사·퇴직일 자동 재직일수)
 ├─ card-tax-calc.html      2027 연말정산 카드 소득공제 계산기 (2026/2027년 귀속 전환·25% 문턱·추가공제 한도 + 누락 영수증 12종 체크리스트 localStorage)
 ├─ rent-tax-calc.html      2026 vs 2027 월세 세액공제(지급분 한도 1,000만/1,400만·17%/15%·지방세 10%·청년 특례·주말부부·현금영수증 비교) + 고향사랑기부금(100%/44%/16.5%·특별재난지역 33%·답례품 30%·실질 부담)
+├─ youth-savings-calc.html 2027 청년미래적금 3차 만기 수령액(기여금 6%/12%/15%/25%·금리 5~8%·공통우대·4유형 비교표) + 기존 가입자 25% 소급 신청 D-day(2027-01-08 마감)·중도해지 재가입 감액·14개 은행 금리 공시
 ├─ car-tax-calc.html       2027 자동차세 연납 계산기 (지방세법 제127·128·151조, 시행령 제125조 제6항)
 ├─ area-convert.html       평 ↔ ㎡ 변환기 & 가전 설치 공간 체크
 ├─ about.html              소개 (운영 원칙·광고/제휴 고지)
 ├─ privacy.html            개인정보처리방침 (쿠키·광고·로컬 연산·제휴 링크)
 ├─ contact.html            문의 (dkfqleldh4@gmail.com)
-├─ blog-embed.html         블로그에 계산기 넣기 안내 (티스토리·워드프레스 복붙 단계, 5종 iframe 코드 복사 박스, 권장 높이)
+├─ blog-embed.html         블로그에 계산기 넣기 안내 (티스토리·워드프레스 복붙 단계, 6종 iframe 코드 복사 박스, 권장 높이)
 ├─ 404.html                페이지 없음 (noindex)
 ├─ robots.txt              전체 허용 + sitemap
-├─ sitemap.xml             17개 URL (canonical 기준, blog-embed.html 포함)
-├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 12종·블로그 임베드·기준 연도 2026~2027)
+├─ sitemap.xml             18개 URL (canonical 기준, blog-embed.html 포함)
+├─ llms.txt                AI 검색 안내 (사이트 소개·계산기 13종·블로그 임베드·기준 연도 2026~2027)
 ├─ og-image.png            1200×630 소셜 미리보기 이미지
 ├─ favicon.ico / favicon.svg / apple-touch-icon.png
 ├─ .nojekyll               GitHub Pages Jekyll 처리 생략
@@ -42,9 +43,9 @@ work/utility-site/
 │  ├─ style.css            공통 스타일 (모바일 우선, 390·768·1280 대응)
 │  ├─ app.js               숫자 포맷·체크리스트 localStorage·허브 검색/필터
 │  ├─ calc/                순수 계산 로직 (브라우저 + Node 공용, 의존성 0)
-│  │  ├─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js  unemployment.js  card-tax.js  rent-tax.js
+│  │  ├─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js  unemployment.js  card-tax.js  rent-tax.js  youth-savings.js
 │  └─ pages/               페이지 ↔ 계산 로직 연결 (DOM 렌더링·검증 메시지)
-│     └─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js  unemployment.js  card-tax.js  rent-tax.js
+│     └─ moving.js  curtain.js  appliance.js  appliance-electricity.js  loan.js  salary.js  area.js  car-tax.js  min-wage.js  unemployment.js  card-tax.js  rent-tax.js  youth-savings.js
 └─ qa/
    ├─ verify.py            Playwright(Chromium) 자동 검증 스크립트
    ├─ qa-report.json       최근 검증 결과 (ALL PASS)
@@ -94,6 +95,7 @@ work/utility-site/
 | `min-wage-calc.html` | `956914`(메인) · `943471`(보조) | 결과 아래 `.kmong-cta` |
 | `card-tax-calc.html` | `956914`(메인) · `943471`(보조) | 결과 아래 `.kmong-cta` |
 | `rent-tax-calc.html` | `956914`(메인) · `943471`(보조) | 결과 아래 `.kmong-cta` |
+| `youth-savings-calc.html` | `956914`(메인) · `943471`(보조) | 결과 아래 `.kmong-cta` |
 | `car-tax-calc.html` · `loan-calc.html` · `appliance-electricity.html` · `curtain-calc.html` | `956914` | 결과 아래 `.kmong-cta` (기존 `.promo` 앞) |
 | `moving-size.html` · `area-convert.html` | `940888` | 결과 아래 `.kmong-cta` |
 | `appliance-fit.html` | `940888` | 기존 `reborn-catalog.shop` 1순위 CTA 유지, `.promo` 안 `.kmong-mini` 보조 링크 |
@@ -107,12 +109,12 @@ work/utility-site/
 
 티스토리(HTML 모드)·워드프레스(사용자 정의 HTML 블록) 블로거가 iframe 한 줄로 계산기를 붙여 넣을 수 있게 한 무료 임베드 기능입니다.
 
-- **대상 5종**: `card-tax-calc.html`, `rent-tax-calc.html`, `unemployment-calc.html`, `min-wage-calc.html`, `salary-calc.html`
+- **대상 6종**: `card-tax-calc.html`, `rent-tax-calc.html`, `youth-savings-calc.html`, `unemployment-calc.html`, `min-wage-calc.html`, `salary-calc.html`
 - **`?embed=1` 모드**: `<head>` 인라인 스크립트가 URL 쿼리(`embed=1`)를 감지해 즉시 `<html class="is-embed">`를 부여(FOUC 방지). 숨김: `.notice-top`(제휴 고지 배너), `.site-head`·`.nav`, `.crumbs`, `.page-head .lead`, `.kmong-cta`, `.promo`, `.wrap-narrow`(긴 해설·FAQ·출처), `.embed-extra`(참고 패널), `.embed-box`, `.site-foot`. 유지: `h1` 1줄, 탭, 입력 폼 + 결과 패널, 하단 `.embed-source` 1줄(`기준일 YYYY-MM-DD · 참고용 계산 결과입니다 · 스튜디오노운 생활 계산기` 링크).
 - **출처 링크**: 앵커 텍스트는 브랜드명 `스튜디오노운 생활 계산기`만 사용, `target="_blank" rel="noopener"` (Google 링크 스팸 정책상 키워드 도배 금지·`rel="sponsored"` 불필요 — 무료 편집 임베드)
 - **코드 복사 박스**: 각 5종 페이지 본문 아래(`<footer>` 위) `<details class="embed-box">` — 티스토리·워드프레스 안내 1줄, 읽기 전용 `<textarea class="embed-code">`, `코드 복사` 버튼(`assets/app.js` `initEmbedCopy` — `navigator.clipboard.writeText` + `select()`/`execCommand` 폴백, 2초 “복사됨” 피드백), `blog-embed.html` 상세 사용법 링크. 일반 접속에서만 노출
-- **`blog-embed.html`**: 이용 조건, 티스토리·워드프레스·HTML 미지원(네이버 등) 블로그 안내, 5종 카드(미리보기 `?embed=1` 링크·권장 높이·복사 박스). 권장 높이(본문 폭 약 680px 기준): card-tax `2650`, rent-tax `2350`, unemployment `2020`, min-wage `1850`, salary `1420` (360~390px 모바일에서는 iframe 내부 세로 스크롤, 가로 넘침 0)
-- **링크**: 모든 HTML 푸터(`.foot-links`)에 `블로그에 넣기` 링크 1개 추가, `sitemap.xml` 17 URL, `llms.txt`·`README.md` 반영. 상단 nav는 변경하지 않음(2026-12-29 `rent-tax-calc.html` 추가 시 상단 nav에 `월세·고향사랑` 링크 추가)
+- **`blog-embed.html`**: 이용 조건, 티스토리·워드프레스·HTML 미지원(네이버 등) 블로그 안내, 6종 카드(미리보기 `?embed=1` 링크·권장 높이·복사 박스). 권장 높이(본문 폭 약 680px 기준): card-tax `2650`, rent-tax `2350`, youth-savings `2960`, unemployment `2020`, min-wage `1850`, salary `1420` (360~390px 모바일에서는 iframe 내부 세로 스크롤, 가로 넘침 0)
+- **링크**: 모든 HTML 푸터(`.foot-links`)에 `블로그에 넣기` 링크 1개 추가, `sitemap.xml` 18 URL, `llms.txt`·`README.md` 반영. 상단 nav는 변경하지 않음(2026-12-29 `rent-tax-calc.html` 추가 시 상단 nav에 `월세·고향사랑` 링크 추가, `youth-savings-calc.html` 추가 시 `청년미래적금` 링크 추가)
 
 ## 계산식 근거
 
@@ -154,7 +156,7 @@ work/utility-site/
 |---|---|---|---|
 | 국민연금 | 10.0% | 5.0% | 기준소득월액(2026.7.1~2027.6.30 하한 41만·상한 659만 원) — 확정 |
 | 건강보험 | 7.19% | 3.595% | 보수월액(근로자분 하한 10,080원·상한 4,591,740원은 2026년 고시 기준) — 동결 확정 |
-| 장기요양 | 0.9994% | 건강보험료(근로자분) × 13.90% | 10원 미만 절사, 12/22 국무회의 의결(공포 전, 2027.1.1 시행) |
+| 장기요양 | 0.9994% | 건강보험료(근로자분) × 13.90% | 10원 미만 절사, 2026-12-22 국무회의 의결(확정, 2027-01-01 시행) |
 | 고용보험(실업급여) | 1.8% | 0.9% | 보수월액 (사업주 고용안정 0.25~0.85%는 사업주 전액) — 현행 유지, 2.0% 개정안 시행령 공포 전 |
 | 산재보험 | 업종별 | 없음 | 사업주 전액 |
 
@@ -246,7 +248,7 @@ work/utility-site/
 - 전환 고리: 결과 아래 크몽 셀프마케팅 10% 링크(`956914` 가계부·`943471` 1인사업자 장부) → `.promo`에 `salary-calc.html` 내부 링크(버튼 문구 `2027 4대보험 뺀 실수령액 바로 계산하기 →`)
 - 면책: 연장·야간·휴일 가산수당, 비과세 수당, 상여금, 일용직 원천징수 미반영·참고용 추정치 문구를 결과 패널과 callout에 명시
 
-- [x] 실제로 동작하는 고유 기능 (계산기 12종, 각각 입력 검증·엣지 케이스 처리)
+- [x] 실제로 동작하는 고유 기능 (계산기 13종, 각각 입력 검증·엣지 케이스 처리)
 - [x] 각 페이지 오리지널 한국어 본문 (한글 글자 수: index 957 / moving 2,053 / curtain 1,806 / loan 1,478 / salary 1,655 / area 1,520 / about 1,052 / privacy 1,104 / contact 588)
 - [x] 필수 정책 페이지: 개인정보처리방침(쿠키·제3자 광고·옵트아웃 안내 포함), 소개(운영자·원칙·제휴 고지), 문의(이메일 `dkfqleldh4@gmail.com`)
 - [x] 사이트 구조: 허브 + 내비게이션 + 푸터 링크, 모바일 반응형(320~1280px 가로 오버플로 0)
@@ -288,6 +290,23 @@ work/utility-site/
 - **모바일 배치**: 899px 이하에서 `.tool.rt-tool`·`.tool.dn-tool`을 flex로 바꿔 결과 패널(`order:-1`)이 입력 폼보다 먼저 보임
 - 전환 고리: 결과 아래 크몽 셀프마케팅 10% 링크(956914·943471, `rel="sponsored noopener"`), `.promo`에 `card-tax-calc.html`·`salary-calc.html`·`min-wage-calc.html` 내부 링크. `card-tax-calc.html`·`salary-calc.html`의 `.promo`에 `rent-tax-calc.html` 역링크 추가. `?embed=1` 위젯 모드 + `blog-embed.html` 5번째 카드(권장 높이 `2350`)
 - QA: 단위 테스트 `work/living-tools-qa/qa_unit_rent_tax.py`(JS vs Python 레퍼런스), 로컬 `qa_local_rent_tax.py`, 라이브 `qa_live_rent_tax.py`
+
+### 12) 2027 청년미래적금 3차 만기 수령액 계산기 (`assets/calc/youth-savings.js`) — 2026-12-29 추가
+
+**법령·공시 기준 (2026-12-29 확인)**: 조세특례제한법 제91조의25(법률 제22152호), 금융위원회 카드뉴스 `cnId=3604`(2026-12-23)·보도참고 `88309`(2026-12-03), 서민금융진흥원 25% 소급 신청 안내(2026-12-23~2027-01-08), 취급기관 금리 공시(2026-12-22 기준).
+
+- **탭 1 — 3년 만기 수령액**: 월 납입액 1,000~500,000원(기본 500,000), 가입 기간 1~36개월(기본 36), 가입 유형 4종(일반형 6% / 기존 우대형 12% / 3차 우대형 15% 기본 / 3차 지방 중소기업 25%), 연 금리 5.0~8.0%(기본 7.0%, 은행 거래우대 슬라이더 0~2.3%p와 동기화: 기본 5.0% + 거래우대 = 연 금리), 공통우대 체크박스(총급여 3,600만 원 이하 +0.5%p / 청년재무상담 +0.2%p).
+- **계산식**: 원금 = 월 납입액 × 가입 개월 / 은행 이자(비과세·단리) = floor(월 납입액 × 적용 연금리 ÷ 12 × n(n+1)/2) / 정부기여금 = floor(월 납입액 × 기여금율) × 가입 개월(기여금 이자 미포함) / 예상 만기 수령액 = 원금 + 은행 이자 + 정부기여금 / 일반 과세(15.4%) 적금 대비 절세액 = 만기 수령액 − (원금 + 은행 이자 × 0.846) / 환산 연 단리 수익률 = (만기 수령액 − 원금) ÷ 원금 ÷ (가입 개월 ÷ 12) × 100.
+- **검증(기본 예시)**: 월 50만 원 × 36개월·3차 우대형 15%·연 7.0% → 원금 18,000,000원 + 은행 이자 1,942,500원 + 정부기여금 2,700,000원 = **22,642,500원**, 일반 과세 적금 만기 19,643,355원 대비 **절세액 2,999,145원**, 환산 연 단리 **8.60%**(과세 적금 세후 5.92%).
+- **4개 유형 비교표** (월 50만 원 × 36개월·기여금 이자 미포함·계산기 공식으로 자동 생성): 일반형 6% 21,022,500 / 21,300,000원 · 기존 우대형 12% 22,102,500 / 22,380,000원 · 3차 우대형 15% 22,642,500 / 22,920,000원 · 3차 지방 중소기업 25% 24,442,500 / 24,720,000원 (연 7.0% / 8.0%). 리서치 개략치(2,110/2,138만 등)는 기여금 이자를 약 1년분 가산한 값으로 추정되며, 브리프 지침대로 **기여금 이자를 제외한 공식**으로 계산해 비교표도 같은 공식으로 일치시켰습니다.
+- **주의 배너(상시 표시)**: 청년도약계좌 3차 갈아타기 허용 여부 미공지 → 공고 전 선해지 금지 / 우대형 29개월 재직(이직 2회 이하) 미충족 시 6% 환원.
+- **탭 2 — 기존 가입자 소급·중도해지 재가입**: 2027-01-08(금) 마감 D-day(클라이언트 날짜 기준 계산, 12-29 기준 D-10), 1·2차 비수도권(지방) 중소기업 우대형 25% 소급 직접 신청(기한 도과 시 15%만 적용, 산재보험 실제 근무지 기준, 평일 낮 권장), 일반형·수도권 우대형(12%→15%) 자동 반영(2027년 3월 차액 지급 예정), 3항목 체크리스트(localStorage `youth-retro`), 재가입 감액 계산기(기존 가입 개월수 0~35, 2개월 대기, 인정 비율 (36 − 기존) ÷ 36, 재가입 유형 선택, 월 50만 원 기준 인정 기여금·감액, 비과세 추징 예시 = 기존 개월 단리 이자 × 15.4%), 14개 취급기관 금리 공시 표(최고 8% 7곳 / 7% 7곳 / 토스뱅크 3차 합류 예정).
+- **검증(재가입 예시)**: 기존 12개월·3차 우대형 15% → 인정 24개월(66.7%), 인정 기여금 1,800,000원, 감액 900,000원, 비과세 추징 예시 35,035원(이자 227,500원 × 15.4%).
+- **모바일 배치**: 899px 이하에서 `.tool.ys-tool`을 flex로 바꿔 결과 패널(`order:-1`)이 입력 폼보다 먼저 보임. 결과 패널에 4개 유형 비교표는 탭 1 아래 전체 폭 패널(`#ys-compare`), 은행 금리 표는 탭 2 아래 전체 폭 패널(`#ys-banks`).
+- 전환 고리: 결과 아래 크몽 셀프마케팅 10% 링크(956914·943471, `rel="sponsored noopener"`), `.promo`에 `salary-calc.html`·`card-tax-calc.html`·`rent-tax-calc.html` 내부 링크. `salary-calc.html`·`rent-tax-calc.html`·`card-tax-calc.html`의 `.promo`에 `youth-savings-calc.html` 역링크 추가. `?embed=1` 위젯 모드 + `blog-embed.html` 6번째 카드(권장 높이 `2960`, 680px 실측 탭1 2917px·탭2 2589px).
+- QA: 단위 테스트 `work/living-tools-qa/qa_unit_youth.py`(JS vs Python 레퍼런스), 로컬 `qa_local_youth.py`, 라이브 `qa_live_youth.py`. 스크린샷 `work/living-tools-qa/live-youth-savings-mobile.png`·`live-youth-retro-mobile.png`.
+- **`salary-calc.html` 문구 갱신**: 장기요양보험료 13.90%(0.9994%) 표기를 "2026-12-22 국무회의 의결(확정, 2027-01-01 시행)"로 갱신(계산 로직은 이미 13.90% 반영되어 변경 없음), 확인일 2026-12-29로 갱신.
+
 
 
 ## GitHub Pages 배포 (외부 저장소 생성/푸시는 하지 않은 상태)

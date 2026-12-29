@@ -2182,8 +2182,155 @@ details.more .more-body {
 }
 
 @media (min-width: 900px) {
+  .nav {
+    gap: 0;
+  }
+
   .nav a {
-    padding: 8px 7px;
+    padding: 8px 6px;
     font-size: 14px;
   }
+}
+
+/* ---------- 청년미래적금 3차 만기 수령액 계산기 (youth-savings-calc.html) ---------- */
+
+@media (max-width: 899px) {
+  .tool.ys-tool {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tool.ys-tool .result-panel {
+    order: -1;
+  }
+}
+
+#ys-panel-calc[hidden],
+#ys-panel-retro[hidden] {
+  display: none;
+}
+
+.tool.ys-tool > .panel {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.mw-tab.ys-tab {
+  white-space: normal;
+  word-break: keep-all;
+}
+
+.ys-types {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ys-type {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: #fffdf9;
+  cursor: pointer;
+}
+
+.ys-type:hover {
+  border-color: var(--line);
+}
+
+.ys-type input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ys-type-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ys-type-body strong {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.3;
+  word-break: keep-all;
+}
+
+.ys-type-body span {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.ys-type:has(input:checked) {
+  border-color: #c9b49c;
+  background: var(--accent-soft);
+}
+
+.ys-type:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ys-pref-wrap {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: #fffdf9;
+}
+
+.ys-pref-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.ys-pref-label b {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.ys-pref-label .hint {
+  font-weight: 500;
+  font-size: 11.5px;
+}
+
+.ys-range {
+  width: 100%;
+  height: 28px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+#ys-banks table.data th,
+#ys-banks table.data td {
+  white-space: normal;
+}
+
+#ys-banks table.data th:nth-child(3),
+#ys-banks table.data td:nth-child(3) {
+  text-align: left;
+  word-break: keep-all;
+}
+
+#ys-banks table.data td:nth-child(2),
+#ys-banks table.data th:nth-child(2) {
+  white-space: nowrap;
 }

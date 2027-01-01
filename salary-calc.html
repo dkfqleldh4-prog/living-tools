@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <script>if(/[?&]embed=1(?:&|$)/.test(location.search))document.documentElement.classList.add("is-embed");</script>
 <title>월급 실수령액 간이 계산기 (2027년 4대보험 요율) | 스튜디오노운</title>
-<meta name="description" content="2027년 국민연금 10%, 건강보험 7.19%, 장기요양보험 13.90%, 고용보험 1.8% 등 최신 요율을 반영해 월급에서 4대보험료와 소득세를 뺀 예상 실수령액을 계산하는 무료 간이 계산기. 요율표와 계산 방법을 함께 설명합니다.">
+<meta name="description" content="2027년 국민연금 10%, 건강보험 7.19%, 장기요양보험 13.90%, 고용보험 2.0% 등 2027-01-01 시행 요율을 반영해 월급에서 4대보험료와 소득세를 뺀 예상 실수령액을 계산하는 무료 간이 계산기. 요율표와 계산 방법을 함께 설명합니다.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://dkfqleldh4-prog.github.io/living-tools/salary-calc.html">
 <meta property="og:type" content="website">
@@ -36,7 +36,7 @@
       "@type": "WebApplication",
       "@id": "https://dkfqleldh4-prog.github.io/living-tools/salary-calc.html#app",
       "name": "월급 실수령액 간이 계산기",
-      "description": "2027년 국민연금 10%, 건강보험 7.19%, 장기요양보험 13.90%, 고용보험 1.8% 등 최신 요율을 반영해 월급에서 4대보험료와 소득세를 뺀 예상 실수령액을 계산하는 무료 간이 계산기. 요율표와 계산 방법을 함께 설명합니다.",
+      "description": "2027년 국민연금 10%, 건강보험 7.19%, 장기요양보험 13.90%, 고용보험 2.0% 등 2027-01-01 시행 요율을 반영해 월급에서 4대보험료와 소득세를 뺀 예상 실수령액을 계산하는 무료 간이 계산기. 요율표와 계산 방법을 함께 설명합니다.",
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Any",
       "inLanguage": "ko",
@@ -108,7 +108,7 @@
     <nav class="crumbs" aria-label="현재 위치"><a href="index.html">홈</a> / 월급 실수령액 계산기</nav>
     <div class="page-head">
       <h1>월급 실수령액 간이 계산기</h1>
-      <p class="lead">세전 월급을 넣으면 2027년 요율 기준(<time datetime="2026-12-26">2026년 12월 29일 확인</time>) 4대보험료와 소득세를 빼고 실제로 통장에 들어오는 금액을 추정해 드립니다. 비과세 수당과 부양가족 수도 반영할 수 있습니다.</p>
+      <p class="lead">세전 월급을 넣으면 2027년 요율 기준(<time datetime="2027-01-01">2027년 1월 1일 확인</time>) 4대보험료와 소득세를 빼고 실제로 통장에 들어오는 금액을 추정해 드립니다. 비과세 수당과 부양가족 수도 반영할 수 있습니다.</p>
     </div>
   </div>
 
@@ -173,7 +173,7 @@
           <li><span class="k">국민연금 <small>근로자 5.0% · 기준소득월액 기준</small></span><span class="v minus" id="sl-pension">-</span></li>
           <li><span class="k">건강보험 <small>근로자 3.595% · 보수월액 기준</small></span><span class="v minus" id="sl-health">-</span></li>
           <li><span class="k">장기요양보험 <small>건강보험료(근로자분) × 13.90%</small></span><span class="v minus" id="sl-care">-</span></li>
-          <li><span class="k">고용보험 <small>근로자 0.9% (실업급여)</small></span><span class="v minus" id="sl-employment">-</span></li>
+          <li><span class="k">고용보험 <small>근로자 1.0% (실업급여 2.0%)</small></span><span class="v minus" id="sl-employment">-</span></li>
           <li><span class="k">4대보험 근로자 부담 합계</span><span class="v minus" id="sl-insurance2">-</span></li>
           <li class="is-total"><span class="k">소득세·지방소득세 포함 총 공제</span><span class="v total" id="sl-total2">-</span></li>
         </ul>
@@ -227,20 +227,20 @@
             <tr><td>국민연금</td><td class="num">10.0%</td><td class="num">5.0%</td><td class="num">5.0%</td></tr>
             <tr><td>건강보험</td><td class="num">7.19%</td><td class="num">3.595%</td><td class="num">3.595%</td></tr>
             <tr><td>장기요양보험</td><td class="num">건강보험료의 13.90%</td><td class="num">근로자 건강보험료의 13.90%</td><td class="num">사업주 건강보험료의 13.90%</td></tr>
-            <tr><td>고용보험 (실업급여)</td><td class="num">1.8%</td><td class="num">0.9%</td><td class="num">0.9% (+ 고용안정 0.25~0.85%)</td></tr>
+            <tr><td>고용보험 (실업급여)</td><td class="num">2.0%</td><td class="num">1.0%</td><td class="num">1.0% (+ 고용안정 0.25~0.85%)</td></tr>
             <tr><td>산재보험</td><td class="num">업종별</td><td class="num">없음</td><td class="num">전액</td></tr>
           </tbody>
         </table>
       </div>
-      <p>근로자 부담분을 모두 더하면 월급의 약 10.0% 수준입니다. 월급 300만 원이라면 국민연금 150,000원, 건강보험 107,850원, 장기요양 14,990원, 고용보험 27,000원으로 4대보험료만 299,840원입니다(2026년 요율 기준 291,520원보다 월 8,320원 늘어납니다). 여기에 소득세와 지방소득세가 더해져 실수령액이 정해집니다.</p>
-      <p style="font-size:14px;color:var(--ink-2)">* 국민연금 10%(근로자 5.0%)는 법률 제20903호로 확정, 건강보험 7.19%는 동결 확정, 장기요양 13.90%(0.9994%)는 2026년 12월 22일 국무회의 의결(확정, 2027년 1월 1일 시행), 고용보험(실업급여) 1.8%는 현행 유지 기준입니다(2.0% 개정안은 시행령 공포 전).</p>
+      <p>근로자 부담분을 모두 더하면 월급의 약 10.1% 수준입니다. 월급 300만 원이라면 국민연금 150,000원, 건강보험 107,850원, 장기요양 14,990원, 고용보험 30,000원으로 4대보험료만 302,840원입니다(2026년 요율 기준 291,520원보다 월 11,320원 늘어납니다). 여기에 소득세와 지방소득세가 더해져 실수령액이 정해집니다.</p>
+      <p style="font-size:14px;color:var(--ink-2)">* 국민연금 10%(근로자 5.0%)는 법률 제20903호로 확정, 건강보험 7.19%는 동결 확정, 장기요양 13.90%(0.9994%)는 2026년 12월 22일 국무회의 의결(확정, 2027년 1월 1일 시행), 고용보험(실업급여) 2.0%(근로자 1.0%)는 「고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령」 제12조제1항제2호(대통령령 제37053호, 2026-12-31 공포, 2027년 1월 1일 시행)에 따라 1천분의 20으로 인상되었습니다.</p>
 
       <h2>계산은 이렇게 합니다</h2>
       <ul>
         <li><strong>국민연금</strong>: 기준소득월액의 5.0%. 기준소득월액은 2026년 7월부터 2027년 6월까지 하한 41만 원, 상한 659만 원이 적용되어, 월급이 그보다 적거나 많으면 이 범위로 잘라서 계산합니다. (예: 월급 700만 원은 상한 659만 원 적용 → 329,500원)</li>
         <li><strong>건강보험</strong>: 보수월액의 3.595%. 월 보험료 하한(근로자분 10,080원)과 상한(근로자분 4,591,740원)이 있습니다. 이 상·하한은 2026년 고시 기준이며 2027년 고시로 바뀔 수 있습니다.</li>
         <li><strong>장기요양보험</strong>: 근로자 본인 건강보험료에 13.90%를 곱합니다. 소득에 0.9994%를 바로 곱하는 것이 아니며, 10원 미만은 절사합니다. 13.90%(0.9994%)는 2026년 12월 22일 국무회의 의결로 확정되어 2027년 1월 1일부터 시행됩니다.</li>
-        <li><strong>고용보험</strong>: 월급의 0.9%(실업급여 1.8% 중 근로자 부담). 현행 요율이 유지되는 기준이며, 2.0% 인상 개정안은 시행령 공포 전입니다. 65세 이후 새로 고용된 근로자는 실업급여 부담이 없을 수 있습니다.</li>
+        <li><strong>고용보험</strong>: 월급의 1.0%(실업급여 보험료율 2.0% 중 근로자 부담, 사업주 1.0%). 2027년 1월 1일 시행 대통령령 제37053호 제12조제1항제2호에 따라 종전 1천분의 18에서 1천분의 20으로 인상되었습니다. 65세 이후 새로 고용된 근로자는 실업급여 부담이 없을 수 있습니다.</li>
         <li><strong>소득세</strong>: 연간 급여로 환산해 근로소득공제, 기본공제(1인당 150만 원), 국민연금·건강·고용보험료 공제, 표준세액공제(13만 원), 근로소득세액공제를 차례로 적용하고 12로 나눈 추정치입니다. 지방소득세는 소득세의 10%입니다.</li>
       </ul>
 
@@ -248,10 +248,10 @@
       <p>가장 큰 차이는 국민연금과 건강보험의 기준금액에서 생깁니다. 국민연금은 전년도 소득을 바탕으로 매년 7월 기준소득월액이 다시 정해지고, 건강보험도 연간 보수총액을 기준으로 정산하기 때문에 이번 달 월급과 기준금액이 똑같지 않을 수 있습니다. 또 회사가 적용하는 근로소득 간이세액표는 부양가족 수, 비과세액, 각종 공제 신청 여부에 따라 달라지고, 상여금·연장수당이 있는 달에는 소득세가 더 붙습니다. 이 계산기는 이런 차이를 감안한 <strong>간이 추정치</strong>로, 급여명세서를 대신하지 않습니다.</p>
 
       <h2>알아 두면 좋은 변화</h2>
-      <p>2025년 국민연금법 개정으로 국민연금 보험료율은 2026년 9.5%를 시작으로 2033년까지 매년 0.5%포인트씩 오릅니다. 2027년에는 10%(근로자 5%)가 적용되고, 2033년에는 13%(근로자 6.5%)가 됩니다. 2027년 최저임금은 <a href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener">최저임금위원회</a> 고시 기준 시급 10,700원, 월 환산(주 40시간·209시간 기준) 2,236,300원이므로, 이보다 적은 월급을 입력하면 최저임금 미달 여부를 한번 확인해 보는 것이 좋습니다.</p>
+      <p>2025년 국민연금법 개정으로 국민연금 보험료율은 2026년 9.5%를 시작으로 2033년까지 매년 0.5%포인트씩 오릅니다. 2027년에는 10%(근로자 5%)가 적용되고, 2033년에는 13%(근로자 6.5%)가 됩니다. 또 2027년 1월 1일부터 실업급여 보험료율이 1.8%에서 2.0%로 올라 근로자 부담은 0.9%에서 1.0%가 됩니다(대통령령 제37053호). 2027년 최저임금은 <a href="https://www.minimumwage.go.kr/" target="_blank" rel="noopener">최저임금위원회</a> 고시 기준 시급 10,700원, 월 환산(주 40시간·209시간 기준) 2,236,300원이므로, 이보다 적은 월급을 입력하면 최저임금 미달 여부를 한번 확인해 보는 것이 좋습니다.</p>
 
       <div class="callout">
-        <strong>출처와 한계.</strong> 2027년 요율은 국민연금법(법률 제20903호), <a href="https://www.nhis.or.kr/" target="_blank" rel="noopener">국민건강보험공단</a>의 보험료율 안내, <a href="https://www.4insure.or.kr/" target="_blank" rel="noopener">4대사회보험 정보연계센터</a>의 모의계산 기준, 2026년 12월 22일 국무회의 의결 자료(장기요양보험), <a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> 소득세 기본세율·근로소득공제·근로소득세액공제 조문을 참고했습니다. 장기요양보험 13.90%는 2026년 12월 22일 국무회의 의결(확정, 2027년 1월 1일 시행) 기준이고, 고용보험 1.8%는 현행 유지 기준입니다(2.0% 개정안은 시행령 공포 전). 이 결과는 참고용 추정치이며 법적·세무 자문이 아닙니다. 정확한 금액은 급여명세서와 국세청·4대보험 공식 계산 결과로 확인하세요. 기준 확인일: <time datetime="2026-12-29">2026년 12월 29일</time>.
+        <strong>출처와 한계.</strong> 2027년 요율은 국민연금법(법률 제20903호), <a href="https://www.nhis.or.kr/" target="_blank" rel="noopener">국민건강보험공단</a>의 보험료율 안내, <a href="https://www.4insure.or.kr/" target="_blank" rel="noopener">4대사회보험 정보연계센터</a>의 모의계산 기준, 2026년 12월 22일 국무회의 의결 자료(장기요양보험), <a href="https://www.law.go.kr/LSW/lsRvsDocInfoR.do?chrClsCd=010202&amp;lsiSeq=293683" target="_blank" rel="noopener">고용보험 및 산업재해보상보험의 보험료징수 등에 관한 법률 시행령(대통령령 제37053호, 2026-12-31 공포, 2027-01-01 시행)</a>, <a href="https://www.nts.go.kr/" target="_blank" rel="noopener">국세청</a> 소득세 기본세율·근로소득공제·근로소득세액공제 조문을 참고했습니다. 장기요양보험 13.90%는 2026년 12월 22일 국무회의 의결(확정, 2027년 1월 1일 시행) 기준이고, 고용보험 실업급여 2.0%(근로자 1.0%)는 대통령령 제37053호 제12조제1항제2호(2027년 1월 1일 시행) 기준입니다. 이 결과는 참고용 추정치이며 법적·세무 자문이 아닙니다. 정확한 금액은 급여명세서와 국세청·4대보험 공식 계산 결과로 확인하세요. 기준 확인일: <time datetime="2027-01-01">2027년 1월 1일</time>.
       </div>
     </article>
   </div>
@@ -270,7 +270,7 @@
     </details>
   </div>
 
-  <p class="embed-source">기준일 2026-12-29 · 참고용 계산 결과입니다 · <a href="https://dkfqleldh4-prog.github.io/living-tools/salary-calc.html" target="_blank" rel="noopener">스튜디오노운 생활 계산기</a></p>
+  <p class="embed-source">기준일 2027-01-01 · 참고용 계산 결과입니다 · <a href="https://dkfqleldh4-prog.github.io/living-tools/salary-calc.html" target="_blank" rel="noopener">스튜디오노운 생활 계산기</a></p>
 </main>
 
 <footer class="site-foot">

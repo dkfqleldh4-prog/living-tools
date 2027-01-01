@@ -14,8 +14,6 @@
 
   var wage = $("ue-wage");
   var period = $("ue-period");
-  var proposed = $("ue-proposed");
-  var proposedWrap = $("ue-proposed-wrap");
   var ueError = $("ue-error");
   var ueStatus = $("ue-status");
   var presets = document.querySelectorAll(".ue-preset");
@@ -91,7 +89,7 @@
     }
     var year = radioValue("ue-year") || "2027";
     $("ue-mode-label").textContent = "실업급여(구직급여) · " + year + "년 기준" +
-      (proposed.checked && year === "2027" ? " · 입법예고안 가상" : "");
+      (year === "2026" ? " · 종전 상한 68,100원(부칙 제2조)" : " · 상한 70,568원(대통령령 제37052호)");
   }
 
   /* ---------- 참고표 그리기 ---------- */
@@ -153,13 +151,6 @@
     var ageGroup = radioValue("ue-age");
     var dailyHours = radioValue("ue-hours");
 
-    // 2026년에는 2027 상한 개정안 토글 비활성화
-    var is2027 = year !== "2026";
-    proposed.disabled = !is2027;
-    proposedWrap.style.opacity = is2027 ? "1" : "0.5";
-    proposedWrap.style.cursor = is2027 ? "" : "not-allowed";
-    proposedWrap.title = is2027 ? "" : "2027년 1월 1일 이후 이직 기준에서만 적용됩니다.";
-
     var wageNum = Number(String(wage.value).replace(/,/g, ""));
     presets.forEach(function (btn) {
       btn.setAttribute("aria-pressed", Number(btn.getAttribute("data-wage")) === wageNum ? "true" : "false");
@@ -172,8 +163,7 @@
       ageGroup: ageGroup,
       periodIndex: period.value,
       monthlyWage: wage.value,
-      dailyHours: dailyHours,
-      proposed: is2027 && proposed.checked
+      dailyHours: dailyHours
     });
 
     if (!res.ok) {
@@ -202,8 +192,10 @@
     $("ue-bd-base").textContent = fmt.won(res.baseDaily);
     $("ue-bd-rate").textContent = fmt.won(res.rawBenefit);
     $("ue-bd-capk").textContent = "상한액 (" +
-      (res.proposedApplied ? "입법예고안 약 70,568원 · 공포 전 미확정" : "현행 68,100원") + ")";
-    $("ue-bd-cap").textContent = fmt.won(res.cap) + (res.proposedApplied ? " (미확정)" : "");
+      (res.year === 2027
+        ? "최저임금 10,700원 × 8시간 × 1.374 × 60%"
+        : "종전 기준 · 기초일액 상한 113,500원 × 60%") + ")";
+    $("ue-bd-cap").textContent = fmt.won(res.cap);
     $("ue-bd-lowerk").textContent = "하한액 (최저임금 " + fmt.num(res.minWage) + "원 × " +
       res.dailyHours + "시간 × 80%)";
     $("ue-bd-lower").textContent = fmt.won(res.lower);
@@ -218,27 +210,24 @@
     if (res.rule === "lower") {
       if (res.inversion) {
         parts.push('<span class="badge tight">하한 &gt; 상한</span>');
-        parts.push("<strong>하한 " + fmt.won(res.lower) + "이 현행 상한 " + fmt.won(res.cap) +
+        parts.push("<strong>하한 " + fmt.won(res.lower) + "이 상한 " + fmt.won(res.cap) +
           "보다 " + fmt.won(res.inversionGap) + " 높아 고용보험법 제46조 제2항에 따라 하한액을 적용합니다.</strong>");
       } else {
         parts.push("기초일액의 60%(" + fmt.won(res.rawBenefit) + ")가 하한액 " + fmt.won(res.lower) +
           "보다 낮아 하한액을 적용합니다.");
       }
     } else if (res.rule === "cap") {
-      if (res.proposedApplied) {
-        parts.push('<span class="badge tight">입법예고안 가상 적용</span>');
-        parts.push("기초일액의 60%가 개정안 상한 약 " + fmt.won(res.cap) +
-          "을 넘어 상한액을 적용했습니다.");
-      } else {
-        parts.push("기초일액의 60%(" + fmt.won(res.rawBenefit) + ")가 현행 상한 " + fmt.won(res.cap) +
-          "을 넘어 상한액을 적용합니다.");
-      }
+      parts.push("기초일액의 60%(" + fmt.won(res.rawBenefit) + ")가 " +
+        (res.year === 2027 ? "2027년 상한 " : "종전 상한 ") + fmt.won(res.cap) +
+        "을 넘어 상한액을 적용합니다.");
     } else {
       parts.push("기초일액의 60%(" + fmt.won(res.rawBenefit) + ")가 상한 " + fmt.won(res.cap) +
         "과 하한 " + fmt.won(res.lower) + " 사이여서 60%를 그대로 적용합니다.");
     }
-    if (res.proposedApplied) {
-      parts.push("<strong>2026-12-27 기준 공포 전 미확정</strong>인 입법예고 개정안(고용노동부 공고 제2026-446호, 약 70,568원)을 가상 적용한 결과입니다. 실제 시행 여부·금액은 공포·시행령을 확인하세요.");
+    if (res.year === 2027) {
+      parts.push("2027년 1월 1일 시행 고용보험법 시행령(대통령령 제37052호, 2026-12-31 공포) 제68조제1항·제104조의8제4항에 따른 상한액 " + fmt.won(res.cap) + "을 적용했습니다.");
+    } else {
+      parts.push("2026년 12월 31일까지 이직한 사람은 같은 영 부칙 제2조에 따라 종전 상한액 " + fmt.won(res.cap) + "을 적용합니다.");
     }
     ueStatus.hidden = false;
     ueStatus.innerHTML = parts.join(" ");
@@ -349,7 +338,6 @@
   });
   window.SN.bind(wage, ["input", "change"], renderBenefit);
   window.SN.bind(period, ["input", "change"], renderBenefit);
-  proposed.addEventListener("change", renderBenefit);
 
   Array.prototype.forEach.call(presets, function (btn) {
     btn.addEventListener("click", function () {

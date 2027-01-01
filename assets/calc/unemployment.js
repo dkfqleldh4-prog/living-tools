@@ -1,10 +1,14 @@
 /* 2027 실업급여(구직급여)·법정 퇴직금 계산기 — 순수 계산 로직
-   기준(2026-12-27~28 확인):
+   기준(2027-01-01 시행, 2026-12-31 공포):
    - 2027년 최저임금 시간급 10,700원(고용노동부 고시 제2026-60호), 2026년 10,320원
-   - 구직급여율 60%, 1일 상한액 68,100원(기초일액 상한 113,500원 × 60%, 고용보험법 시행령 제68조)
-   - 하한액 = 최저임금 × 1일 소정근로시간 × 80% (고용보험법 제46조 제2항)
-   - 2027년 상한 개정안(입법예고, 고용노동부 공고 제2026-446호, 공포 전 미확정):
-     최저임금 × 8시간 × 1.374 × 60% = 70,568원(버림)
+   - 구직급여율 60%, 하한액 = 최저임금 × 1일 소정근로시간 × 80% (고용보험법 제46조 제2항)
+   - 2027년 1월 1일 이후 이직 — 고용보험법 시행령(대통령령 제37052호, 2026-12-31 공포, 2027-01-01 시행):
+     제68조제1항 급여기초 임금일액 상한 = 최저임금 × 8시간 × 1.374 = 117,614원
+     제104조의8제4항·제104조의15제4항 구직급여 1일 상한 = 그 60%
+     → floor(10,700 × 8 × 1.374 × 60%) = 70,568원
+   - 2026년 12월 31일까지 이직 — 같은 영 부칙 제2조 경과조치로 종전 상한액 68,100원
+     (기초일액 상한 113,500원 × 60%)
+   - 고용보험 적용 제외: 1개월간 보수 80만 원 미만(같은 영 제3조제1항), 복수 사업장 보수 합산 신청(제3조의3)
    - 소정급여일수: 고용보험법 별표 1
    - 법정 퇴직금: 근로자퇴직급여 보장법 제8조 — 평균임금 × 30일 × (재직일수 ÷ 365)
    참고용 추정치이며 실제 수급액·퇴직금은 고용24·고용센터·회사 정산 기준이 우선한다. */
@@ -16,10 +20,9 @@
     minWage: { 2027: 10700, 2026: 10320 },
     benefitRate: 0.6,                 // 구직급여율 60%
     lowerRate: 0.8,                   // 하한액 = 최저임금 × 소정근로시간 × 80%
-    currentCap: 68100,                // 현행 1일 상한액 (113,500 × 60%)
-    baseDailyCap: 113500,             // 현행 기초일액 상한
-    proposedMultiplier: 1.374,        // 2027 상한 개정안(입법예고) 배수
-    proposedCap2027: 70568,           // floor(10,700 × 8 × 1.374 × 0.6) = 70,568
+    capMultiplier: 1.374,             // 2027 급여기초 임금일액 상한 배수 (시행령 제68조제1항, 대통령령 제37052호)
+    baseDailyCap: { 2027: 117614, 2026: 113500 }, // 급여기초 임금일액 상한 (2027: floor(10,700 × 8 × 1.374), 2026: 종전)
+    dailyCap: { 2027: 70568, 2026: 68100 },        // 구직급여 1일 상한 (2027: floor(10,700 × 8 × 1.374 × 0.6) = 70,568 / 2026: 부칙 제2조 종전 68,100)
     hoursOptions: [4, 5, 6, 7, 8],
     defaultHours: 8,
     ageUnder50: "under50",
@@ -70,11 +73,14 @@
     return Math.round(RULES.minWage[y] * hours * RULES.lowerRate);
   }
 
-  /* 2027년 상한 개정안(입법예고) 1일 상한액: floor(최저임금 × 8 × 1.374 × 60%) */
-  function proposedCap(year) {
-    var y = normalizeYear(year);
-    if (y !== 2027) return RULES.currentCap;
-    return Math.floor((RULES.minWage[2027] * 8 * RULES.proposedMultiplier * RULES.benefitRate));
+  /* 1일 구직급여 상한액: 2027년 70,568원(대통령령 제37052호) / 2026년 이직자 68,100원(부칙 제2조) */
+  function dailyCap(year) {
+    return RULES.dailyCap[normalizeYear(year)];
+  }
+
+  /* 급여기초 임금일액 상한: 2027년 117,614원(최저임금 × 8 × 1.374) / 2026년 113,500원 */
+  function baseDailyCap(year) {
+    return RULES.baseDailyCap[normalizeYear(year)];
   }
 
   /* 1일 소정근로시간별 하한액 표 */
@@ -112,11 +118,9 @@
       return { ok: false, field: "dailyHours", error: "1일 소정근로시간은 4~8시간 중에서 선택해 주세요." };
     }
 
-    var proposedRequested = !!input.proposed;
-    var proposedApplied = year === 2027 && proposedRequested;
     var minWage = RULES.minWage[year];
     var lower = lowerBenefit(year, hours);
-    var cap = proposedApplied ? RULES.proposedCap2027 : RULES.currentCap;
+    var cap = RULES.dailyCap[year];
 
     var baseDailyExact = monthlyWage / 30;
     var rawBenefitExact = baseDailyExact * RULES.benefitRate;
@@ -128,7 +132,7 @@
     else if (rawBenefitExact >= cap) rule = "cap";
     else rule = "rate";
 
-    var inversion = lower > cap;                 // 2027년 8시간: 하한 68,480 > 현행 상한 68,100
+    var inversion = lower > cap;                 // 2027년 68,480 < 70,568·2026년 66,048 < 68,100 → 통상 false (안전장치)
     var inversionGap = Math.max(0, lower - cap);
     var days = benefitDays(ageGroup, periodIndex);
     var thirty = finalDaily * 30;
@@ -141,13 +145,10 @@
       periodIndex: periodIndex,
       monthlyWage: monthlyWage,
       dailyHours: hours,
-      proposedRequested: proposedRequested,
-      proposedApplied: proposedApplied,
       minWage: minWage,
       lower: lower,
       cap: cap,
-      currentCap: RULES.currentCap,
-      proposedCap: RULES.proposedCap2027,
+      baseDailyCap: RULES.baseDailyCap[year],
       baseDailyExact: baseDailyExact,
       baseDaily: Math.round(baseDailyExact),
       rawBenefitExact: rawBenefitExact,
@@ -271,7 +272,8 @@
     computeSeverance: computeSeverance,
     lowerBenefit: lowerBenefit,
     lowerTable: lowerTable,
-    proposedCap: proposedCap,
+    dailyCap: dailyCap,
+    baseDailyCap: baseDailyCap,
     benefitDays: benefitDays,
     serviceDaysBetween: serviceDaysBetween,
     threeMonthCalendarDays: threeMonthCalendarDays,
